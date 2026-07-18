@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Feature Engineering - Unified Mentor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#d9e2ff",
+                        "primary": "#0047a9",
+                        "on-surface-variant": "#424654",
+                        "secondary": "#4059aa",
+                        "tertiary-fixed": "#ffdbcd",
+                        "tertiary": "#883100",
+                        "surface-container": "#ededf8",
+                        "surface-tint": "#0057cc",
+                        "surface-container-highest": "#e1e2ec",
+                        "surface-container-high": "#e7e7f2",
+                        "surface": "#faf8ff",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#00164e",
+                        "outline": "#737785",
+                        "on-background": "#191b23",
+                        "tertiary-fixed-dim": "#ffb597",
+                        "on-primary-fixed-variant": "#00419d",
+                        "on-primary-container": "#dae2ff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#1d3989",
+                        "on-primary-fixed": "#001945",
+                        "secondary-container": "#8fa7fe",
+                        "inverse-surface": "#2e3038",
+                        "surface-bright": "#faf8ff",
+                        "secondary-fixed": "#dce1ff",
+                        "outline-variant": "#c2c6d6",
+                        "surface-variant": "#e1e2ec",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#360f00",
+                        "background": "#faf8ff",
+                        "inverse-primary": "#b0c6ff",
+                        "inverse-on-surface": "#eff0fb",
+                        "on-tertiary-fixed-variant": "#7e2c00",
+                        "on-surface": "#191b23",
+                        "tertiary-container": "#b04100",
+                        "surface-container-low": "#f2f3fd",
+                        "on-secondary-fixed-variant": "#264191",
+                        "primary-fixed-dim": "#b0c6ff",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#ffdccf",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#d8d9e4",
+                        "primary-container": "#0b5ed7",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "md": "16px",
+                        "2xl": "48px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "margin-desktop": "32px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            color: #191B23;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-shadow {
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .active-nav-shadow {
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="flex overflow-hidden h-screen">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface dark:bg-surface-container-low border-r border-outline-variant dark:border-outline flex flex-col py-lg space-y-base z-50">
+<div class="px-lg pb-xl">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Unified Mentor</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-70">Enterprise Analytics</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto scrollbar-hide space-y-1">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center gap-md py-md px-lg text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all" href="dashboard.html">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard Overview</span>
+</a>
+<a class="flex items-center gap-md py-md px-lg text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all" href="dataset-management.html">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+<span class="font-body-md text-body-md">Dataset Management</span>
+</a>
+<a class="flex items-center gap-md py-md px-lg text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all" href="data-cleaning.html">
+<span class="material-symbols-outlined" data-icon="cleaning_services">cleaning_services</span>
+<span class="font-body-md text-body-md">Data Cleaning</span>
+</a>
+<a class="flex items-center gap-md py-md px-lg text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all" href="eda.html">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-body-md text-body-md">EDA</span>
+</a>
+<!-- Active Tab: Feature Engineering -->
+<a aria-current="page" class="flex items-center gap-md py-md px-lg bg-primary-container text-on-primary-container font-semibold rounded-lg mx-2 translate-x-1 duration-200" href="feature-engineering.html">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span class="font-body-md text-body-md">Feature Engineering</span>
+</a>
+<a class="flex items-center gap-md py-md px-lg text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all" href="machine-learning-models.html">
+<span class="material-symbols-outlined" data-icon="model_training">model_training</span>
+<span class="font-body-md text-body-md">Machine Learning Models</span>
+</a>
+<a class="flex items-center gap-md py-md px-lg text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all" href="model-evaluation.html">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-body-md text-body-md">Model Evaluation</span>
+</a>
+<a class="flex items-center gap-md py-md px-lg text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all" href="prediction-dashboard.html">
+<span class="material-symbols-outlined" data-icon="online_prediction">online_prediction</span>
+<span class="font-body-md text-body-md">Prediction Dashboard</span>
+</a>
+<a class="flex items-center gap-md py-md px-lg text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all" href="reports-export.html">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-body-md text-body-md">Reports &amp; Export</span>
+</a>
+</nav>
+<div class="mt-auto px-lg pt-base border-t border-outline-variant">
+<a class="flex items-center gap-md py-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="settings.html">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] flex-1 flex flex-col h-screen overflow-hidden bg-background">
+<!-- TopNavBar Component -->
+<header class="h-16 px-margin-desktop flex justify-between items-center bg-surface dark:bg-surface-dim shadow-sm z-40">
+<div class="flex items-center gap-xl flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-body-sm text-body-sm focus:ring-2 focus:ring-primary focus:outline-none transition-all" placeholder="Search features, datasets, or models..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button class="relative p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors duration-100 active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors duration-100 active:scale-95">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-md">
+<div class="text-right hidden xl:block">
+<p class="font-label-md text-label-md text-on-surface">Admin User</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant opacity-70">Project Manager</p>
+</div>
+<img class="w-10 h-10 rounded-full border-2 border-primary-fixed object-cover" data-alt="A professional headshot of a senior data scientist with a confident expression, wearing a navy blue blazer, captured in a clean, brightly lit corporate studio environment with soft-key lighting and a neutral, professional grey backdrop. High-end, executive-level aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9Phs5wAPu5hXlWR5VEJR0kWZ_WOTKuRmOqbNrSuVXkPTNUybkmzaaLU58ezpHf_bteFyXMyYftfZehcBVKvc-cOJvmgU3NttGG8aD9rF4Euc8ZWmKb7TOVlCvcLHgoV0ljrOphJk1ommLixFZqI9kJ5A8a6wDcK6a1sacRUzmcMyL2jbTW3dlPYYlZZnDoaDckKZYbjgYSvJGlq59OBMYDW7tgSa1zVPsdf9UtukZ5AzrOFAH0BrTIg"/>
+</div>
+</div>
+</header>
+<!-- Page Content Scroll Area -->
+<div class="flex-1 overflow-y-auto p-margin-desktop space-y-xl scrollbar-hide pb-32">
+<!-- Page Header Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Feature Engineering</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Transform and select variables to optimize machine learning performance.</p>
+</div>
+<div class="flex gap-md">
+<button class="px-md py-2 flex items-center gap-2 border border-outline-variant rounded-lg text-on-surface font-label-md hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                        Create Feature
+                    </button>
+<button class="px-md py-2 flex items-center gap-2 bg-primary-container text-on-primary-container rounded-lg font-label-md hover:brightness-95 transition-colors">
+<span class="material-symbols-outlined" data-icon="auto_fix_high">auto_fix_high</span>
+                        Auto Engineering
+                    </button>
+</div>
+</div>
+<!-- Summary Cards: Bento Style -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<div class="bg-surface-container-lowest p-lg rounded-xl custom-shadow border border-outline-variant/10 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Features</span>
+<span class="p-2 bg-primary-fixed/20 text-primary rounded-lg material-symbols-outlined">list_alt</span>
+</div>
+<div class="mt-md">
+<span class="text-4xl font-bold text-on-surface">42</span>
+<p class="text-xs text-on-surface-variant mt-1">+4 from last run</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl custom-shadow border border-outline-variant/10 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Original Features</span>
+<span class="p-2 bg-secondary-fixed/20 text-secondary rounded-lg material-symbols-outlined">source</span>
+</div>
+<div class="mt-md">
+<span class="text-4xl font-bold text-on-surface">18</span>
+<p class="text-xs text-on-surface-variant mt-1">Raw dataset base</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl custom-shadow border border-outline-variant/10 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Engineered Features</span>
+<span class="p-2 bg-tertiary-fixed/20 text-tertiary rounded-lg material-symbols-outlined">bolt</span>
+</div>
+<div class="mt-md">
+<span class="text-4xl font-bold text-on-surface">24</span>
+<p class="text-xs text-on-surface-variant mt-1">Derived &amp; synthetic</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-lg rounded-xl custom-shadow border border-outline-variant/10 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-label-md text-on-surface-variant">Selected Features</span>
+<span class="p-2 bg-primary-container text-on-primary-container rounded-lg material-symbols-outlined">check_circle</span>
+</div>
+<div class="mt-md">
+<span class="text-4xl font-bold text-on-surface">15</span>
+<p class="text-xs text-on-surface-variant mt-1">Ready for training</p>
+</div>
+</div>
+</div>
+<!-- Dashboard Split View -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Main Feature Table -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-xl custom-shadow border border-outline-variant/10 overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-on-surface">Feature Explorer</h3>
+<div class="flex gap-base">
+<button class="p-2 text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined">filter_list</span></button>
+<button class="p-2 text-outline hover:text-primary transition-colors"><span class="material-symbols-outlined">download</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low font-label-md text-label-md text-on-surface-variant">
+<tr>
+<th class="px-lg py-md border-b border-outline-variant">Feature Name</th>
+<th class="px-lg py-md border-b border-outline-variant">Type</th>
+<th class="px-lg py-md border-b border-outline-variant">Transformation</th>
+<th class="px-lg py-md border-b border-outline-variant">Importance</th>
+<th class="px-lg py-md border-b border-outline-variant">Status</th>
+<th class="px-lg py-md border-b border-outline-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm divide-y divide-outline-variant/30">
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-lg py-md font-medium text-on-surface">Transaction_Amt_Log</td>
+<td class="px-lg py-md"><span class="px-2 py-0.5 bg-primary-fixed/30 text-on-primary-fixed-variant rounded text-[10px] font-bold">NUMERIC</span></td>
+<td class="px-lg py-md text-on-surface-variant">Log Scaling</td>
+<td class="px-lg py-md">
+<div class="w-24 bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-full" style="width: 92%"></div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-semibold">SELECTED</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="text-outline hover:text-error ml-2"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-lg py-md font-medium text-on-surface">User_Age_Bucket</td>
+<td class="px-lg py-md"><span class="px-2 py-0.5 bg-secondary-fixed/30 text-on-secondary-fixed-variant rounded text-[10px] font-bold">CATEGORICAL</span></td>
+<td class="px-lg py-md text-on-surface-variant">Binning</td>
+<td class="px-lg py-md">
+<div class="w-24 bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-full" style="width: 78%"></div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-semibold">SELECTED</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="text-outline hover:text-error ml-2"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-lg py-md font-medium text-on-surface">IP_Region_Encoded</td>
+<td class="px-lg py-md"><span class="px-2 py-0.5 bg-secondary-fixed/30 text-on-secondary-fixed-variant rounded text-[10px] font-bold">CATEGORICAL</span></td>
+<td class="px-lg py-md text-on-surface-variant">One-Hot</td>
+<td class="px-lg py-md">
+<div class="w-24 bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-full" style="width: 45%"></div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant text-[10px] font-semibold">DROPPED</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="text-outline hover:text-error ml-2"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-lg py-md font-medium text-on-surface">Login_Time_Diff</td>
+<td class="px-lg py-md"><span class="px-2 py-0.5 bg-primary-fixed/30 text-on-primary-fixed-variant rounded text-[10px] font-bold">NUMERIC</span></td>
+<td class="px-lg py-md text-on-surface-variant">Delta Computation</td>
+<td class="px-lg py-md">
+<div class="w-24 bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-full" style="width: 88%"></div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-semibold">SELECTED</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="text-outline hover:text-error ml-2"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high/50 transition-colors">
+<td class="px-lg py-md font-medium text-on-surface">Is_Weekend</td>
+<td class="px-lg py-md"><span class="px-2 py-0.5 bg-tertiary-fixed/30 text-on-tertiary-fixed-variant rounded text-[10px] font-bold">BOOLEAN</span></td>
+<td class="px-lg py-md text-on-surface-variant">Date Extraction</td>
+<td class="px-lg py-md">
+<div class="w-24 bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-full" style="width: 32%"></div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-semibold">SELECTED</span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="text-outline hover:text-error ml-2"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Feature Importance Chart Sidebar -->
+<div class="bg-surface-container-lowest rounded-xl custom-shadow border border-outline-variant/10 p-lg">
+<div class="flex justify-between items-center mb-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface">Feature Importance</h3>
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div class="space-y-lg">
+<!-- Horizontal Bar Chart -->
+<div class="space-y-md">
+<div class="space-y-xs">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span>Transaction_Amt_Log</span>
+<span class="font-bold">0.92</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 92%"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span>Login_Time_Diff</span>
+<span class="font-bold">0.88</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 88%"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span>User_Age_Bucket</span>
+<span class="font-bold">0.78</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 78%"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span>Session_Count</span>
+<span class="font-bold">0.65</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 65%"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span>Device_Score</span>
+<span class="font-bold">0.59</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 59%"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span>Last_Purchase_Day</span>
+<span class="font-bold">0.44</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 44%"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span>Is_Weekend</span>
+<span class="font-bold">0.32</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 32%"></div>
+</div>
+</div>
+<div class="space-y-xs opacity-50">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span>IP_Region_Encoded</span>
+<span class="font-bold">0.12</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-3 overflow-hidden">
+<div class="bg-outline h-full rounded-full" style="width: 12%"></div>
+</div>
+</div>
+</div>
+<div class="pt-lg border-t border-outline-variant">
+<p class="font-label-sm text-label-sm text-on-surface-variant text-center">Top 8 features contribute to 82% of model variance prediction.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 right-0 left-[280px] bg-surface h-20 border-t border-outline-variant px-margin-desktop flex items-center justify-between z-40">
+<div class="flex items-center gap-md">
+<span class="flex items-center gap-base text-on-surface-variant font-label-md">
+<span class="material-symbols-outlined text-green-500">check_circle</span> 
+                    Pipeline Validated
+                </span>
+<span class="text-outline-variant">|</span>
+<span class="text-on-surface-variant font-body-sm">Last saved 4 mins ago</span>
+</div>
+<div class="flex gap-lg">
+<button class="px-xl py-base border border-outline-variant rounded-lg text-on-surface font-label-md hover:bg-surface-container-high transition-all active:scale-95 duration-100">
+                    Save Pipeline
+                </button>
+<button class="px-xl py-base bg-primary text-on-primary rounded-lg font-label-md hover:bg-primary-container shadow-md hover:shadow-lg transition-all active:scale-95 duration-100 flex items-center gap-2">
+                    Proceed to Modeling
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Background Atmospheric Effect -->
+<div class="fixed inset-0 pointer-events-none z-[-1] opacity-20">
+</div>
+<script>
+        // Micro-interactions and UI Logic
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Mock interaction feedback
+                const originalText = this.innerText;
+                if (originalText.includes('Save')) {
+                    const icon = this.innerHTML;
+                    this.innerText = 'Saving...';
+                    setTimeout(() => {
+                        this.innerText = 'Saved!';
+                        setTimeout(() => this.innerHTML = icon, 2000);
+                    }, 1000);
+                }
+            });
+        });
+
+        // Hover animations for the charts
+        const bars = document.querySelectorAll('.bg-primary.h-full');
+        bars.forEach(bar => {
+            bar.parentElement.parentElement.addEventListener('mouseenter', () => {
+                bar.classList.add('brightness-125');
+                bar.style.transform = 'scaleY(1.2)';
+            });
+            bar.parentElement.parentElement.addEventListener('mouseleave', () => {
+                bar.classList.remove('brightness-125');
+                bar.style.transform = 'scaleY(1)';
+            });
+        });
+    </script>
+</body></html>

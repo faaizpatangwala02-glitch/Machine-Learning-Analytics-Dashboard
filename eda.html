@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EDA Dashboard - Unified Mentor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#d9e2ff",
+                    "primary": "#0047a9",
+                    "on-surface-variant": "#424654",
+                    "secondary": "#4059aa",
+                    "tertiary-fixed": "#ffdbcd",
+                    "tertiary": "#883100",
+                    "surface-container": "#ededf8",
+                    "surface-tint": "#0057cc",
+                    "surface-container-highest": "#e1e2ec",
+                    "surface-container-high": "#e7e7f2",
+                    "surface": "#faf8ff",
+                    "secondary-fixed-dim": "#b6c4ff",
+                    "error-container": "#ffdad6",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed": "#00164e",
+                    "outline": "#737785",
+                    "on-background": "#191b23",
+                    "tertiary-fixed-dim": "#ffb597",
+                    "on-primary-fixed-variant": "#00419d",
+                    "on-primary-container": "#dae2ff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-container": "#1d3989",
+                    "on-primary-fixed": "#001945",
+                    "secondary-container": "#8fa7fe",
+                    "inverse-surface": "#2e3038",
+                    "surface-bright": "#faf8ff",
+                    "secondary-fixed": "#dce1ff",
+                    "outline-variant": "#c2c6d6",
+                    "surface-variant": "#e1e2ec",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#360f00",
+                    "background": "#faf8ff",
+                    "inverse-primary": "#b0c6ff",
+                    "inverse-on-surface": "#eff0fb",
+                    "on-tertiary-fixed-variant": "#7e2c00",
+                    "on-surface": "#191b23",
+                    "tertiary-container": "#b04100",
+                    "surface-container-low": "#f2f3fd",
+                    "on-secondary-fixed-variant": "#264191",
+                    "primary-fixed-dim": "#b0c6ff",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#ffdccf",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d8d9e4",
+                    "primary-container": "#0b5ed7",
+                    "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "base": "8px",
+                    "md": "16px",
+                    "2xl": "48px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "margin-desktop": "32px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "label-sm": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-container { position: relative; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .heatmap-cell { transition: all 0.2s; }
+        .heatmap-cell:hover { transform: scale(1.05); z-index: 10; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- Sidebar Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface dark:bg-surface-container-low border-r border-outline-variant flex flex-col py-lg space-y-base">
+<div class="px-lg pb-xl">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Unified Mentor</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Enterprise Analytics</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all translate-x-1 duration-200" href="dashboard.html">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard Overview</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all translate-x-1 duration-200" href="dataset-management.html">
+<span class="material-symbols-outlined mr-3">database</span>
+<span class="font-body-md text-body-md">Dataset Management</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all translate-x-1 duration-200" href="data-cleaning.html">
+<span class="material-symbols-outlined mr-3">cleaning_services</span>
+<span class="font-body-md text-body-md">Data Cleaning</span>
+</a>
+<a aria-current="page" class="bg-primary-container text-on-primary-container font-semibold rounded-lg flex items-center px-4 py-3 translate-x-1 duration-200" href="eda.html">
+<span class="material-symbols-outlined mr-3">analytics</span>
+<span class="font-body-md text-body-md">EDA</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all translate-x-1 duration-200" href="feature-engineering.html">
+<span class="material-symbols-outlined mr-3">account_tree</span>
+<span class="font-body-md text-body-md">Feature Engineering</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all translate-x-1 duration-200" href="machine-learning-models.html">
+<span class="material-symbols-outlined mr-3">model_training</span>
+<span class="font-body-md text-body-md">Machine Learning Models</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all translate-x-1 duration-200" href="model-evaluation.html">
+<span class="material-symbols-outlined mr-3">fact_check</span>
+<span class="font-body-md text-body-md">Model Evaluation</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all translate-x-1 duration-200" href="prediction-dashboard.html">
+<span class="material-symbols-outlined mr-3">online_prediction</span>
+<span class="font-body-md text-body-md">Prediction Dashboard</span>
+</a>
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all translate-x-1 duration-200" href="reports-export.html">
+<span class="material-symbols-outlined mr-3">description</span>
+<span class="font-body-md text-body-md">Reports &amp; Export</span>
+</a>
+</nav>
+<div class="px-2 pt-lg border-t border-outline-variant">
+<a class="flex items-center px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg" href="settings.html">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[280px] min-h-screen bg-surface">
+<!-- Top Bar -->
+<header class="h-16 px-margin-desktop flex justify-between items-center bg-surface shadow-sm sticky top-0 z-30">
+<div class="flex items-center gap-4">
+<div class="relative">
+<select class="pl-10 pr-10 py-2 bg-surface border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary focus:border-primary appearance-none">
+<option>customer_churn_v2.csv</option>
+<option>sales_data_2023.parquet</option>
+<option>user_behavior_logs.sql</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">database</span>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant">unfold_more</span>
+</div>
+<div class="h-6 w-px bg-outline-variant"></div>
+<span class="text-on-surface-variant text-label-md font-label-md">Last updated: 12 mins ago</span>
+</div>
+<div class="flex items-center gap-base">
+<button class="flex items-center px-4 py-2 bg-primary-container text-white rounded-lg font-label-md transition-transform active:scale-95 hover:brightness-110">
+<span class="material-symbols-outlined text-sm mr-2" style="font-size: 18px;">auto_awesome</span>
+                    Auto Insights
+                </button>
+<button class="flex items-center px-4 py-2 border border-outline-variant text-on-surface hover:bg-surface-container-high rounded-lg font-label-md transition-colors">
+<span class="material-symbols-outlined text-sm mr-2" style="font-size: 18px;">download</span>
+                    Export Report
+                </button>
+<div class="h-8 w-8 bg-surface-container-highest rounded-full flex items-center justify-center ml-4 cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</div>
+<div class="flex items-center gap-2 pl-4 cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-xs">AU</div>
+<span class="text-body-md font-semibold text-on-surface">Admin User</span>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="p-margin-desktop space-y-lg">
+<!-- Page Title Area -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Exploratory Data Analysis</h2>
+<p class="text-on-surface-variant font-body-md">Discover patterns, anomalies, and statistical relationships in your dataset.</p>
+</div>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-label-md font-label-md">Data Quality: 98%</span>
+<span class="px-3 py-1 bg-primary-fixed text-primary rounded-full text-label-md font-label-md">ML Ready</span>
+</div>
+</div>
+<!-- Overview Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<div class="glass-card p-lg rounded-xl">
+<p class="text-on-surface-variant text-label-md font-label-md mb-2">Total Rows</p>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-lg font-bold text-primary">25,430</h3>
+<span class="text-green-600 flex items-center text-xs font-bold">
+<span class="material-symbols-outlined text-xs">trending_up</span> 12%
+                        </span>
+</div>
+</div>
+<div class="glass-card p-lg rounded-xl">
+<p class="text-on-surface-variant text-label-md font-label-md mb-2">Total Columns</p>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-lg font-bold text-primary">18</h3>
+<span class="text-on-surface-variant text-xs">Full Schema</span>
+</div>
+</div>
+<div class="glass-card p-lg rounded-xl">
+<p class="text-on-surface-variant text-label-md font-label-md mb-2">Numerical Columns</p>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-lg font-bold text-primary">10</h3>
+<span class="text-primary-container bg-primary-fixed px-2 py-0.5 rounded text-[10px] font-bold">HISTOGRAMS READY</span>
+</div>
+</div>
+<div class="glass-card p-lg rounded-xl">
+<p class="text-on-surface-variant text-label-md font-label-md mb-2">Categorical Columns</p>
+<div class="flex items-end justify-between">
+<h3 class="text-headline-lg font-bold text-primary">8</h3>
+<span class="text-on-surface-variant text-xs">Encoding needed</span>
+</div>
+</div>
+</div>
+<!-- Primary Charts Row -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Target Variable Distribution -->
+<div class="lg:col-span-8 glass-card p-lg rounded-xl flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline-md text-headline-md text-on-surface">Target Variable Distribution</h4>
+<div class="flex gap-2">
+<button class="p-1 hover:bg-surface-container-high rounded transition-colors"><span class="material-symbols-outlined text-on-surface-variant">more_vert</span></button>
+</div>
+</div>
+<div class="flex-1 h-64 flex items-end justify-around pb-4 gap-4">
+<div class="group relative flex flex-col items-center w-full max-w-[60px]">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-500 hover:brightness-125" style="height: 45%;"></div>
+<span class="mt-2 text-label-sm text-on-surface-variant">Class A</span>
+</div>
+<div class="group relative flex flex-col items-center w-full max-w-[60px]">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-500 hover:brightness-125" style="height: 85%;"></div>
+<span class="mt-2 text-label-sm text-on-surface-variant">Class B</span>
+</div>
+<div class="group relative flex flex-col items-center w-full max-w-[60px]">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-500 hover:brightness-125" style="height: 60%;"></div>
+<span class="mt-2 text-label-sm text-on-surface-variant">Class C</span>
+</div>
+<div class="group relative flex flex-col items-center w-full max-w-[60px]">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-500 hover:brightness-125" style="height: 30%;"></div>
+<span class="mt-2 text-label-sm text-on-surface-variant">Class D</span>
+</div>
+<div class="group relative flex flex-col items-center w-full max-w-[60px]">
+<div class="w-full bg-primary-container rounded-t-lg transition-all duration-500 hover:brightness-125" style="height: 75%;"></div>
+<span class="mt-2 text-label-sm text-on-surface-variant">Class E</span>
+</div>
+</div>
+</div>
+<!-- Category Distribution Donut -->
+<div class="lg:col-span-4 glass-card p-lg rounded-xl flex flex-col">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-6">Gender Distribution</h4>
+<div class="flex-1 flex flex-col items-center justify-center">
+<div class="relative w-48 h-48 mb-6">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#E5E7EB" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#0047a9" stroke-dasharray="251.2" stroke-dashoffset="120" stroke-width="12"></circle>
+<circle cx="50" cy="50" fill="transparent" r="40" stroke="#8fa7fe" stroke-dasharray="251.2" stroke-dashoffset="200" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-lg font-bold">25.4k</span>
+<span class="text-label-sm text-on-surface-variant uppercase tracking-wider">Samples</span>
+</div>
+</div>
+<div class="w-full space-y-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-body-md">Male</span>
+</div>
+<span class="font-bold text-body-md">52%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-secondary-container"></div>
+<span class="text-body-md">Female</span>
+</div>
+<span class="font-bold text-body-md">44%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-outline-variant"></div>
+<span class="text-body-md">Other</span>
+</div>
+<span class="font-bold text-body-md">4%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Charts Row -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Age Distribution Area Chart -->
+<div class="glass-card p-lg rounded-xl">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-6">Age Distribution (Density)</h4>
+<div class="h-64 relative overflow-hidden">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 200">
+<defs>
+<lineargradient id="areaGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#0047a9" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#0047a9" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,180 Q100,160 200,100 T400,120 T600,60 T800,140 T1000,180 L1000,200 L0,200 Z" fill="url(#areaGradient)"></path>
+<path d="M0,180 Q100,160 200,100 T400,120 T600,60 T800,140 T1000,180" fill="none" stroke="#0047a9" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute bottom-0 left-0 w-full flex justify-between px-2 text-label-sm text-on-surface-variant border-t border-outline-variant pt-2">
+<span>18</span><span>30</span><span>45</span><span>60</span><span>75+</span>
+</div>
+</div>
+</div>
+<!-- Correlation Heatmap -->
+<div class="glass-card p-lg rounded-xl">
+<div class="flex justify-between items-center mb-6">
+<h4 class="font-headline-md text-headline-md text-on-surface">Feature Correlation Heatmap</h4>
+<div class="px-2 py-1 bg-surface-container-high rounded text-label-sm font-label-sm">Pearson Index</div>
+</div>
+<div class="grid grid-cols-5 gap-1">
+<!-- Heatmap Cells Simulated -->
+<div class="aspect-square bg-[#0047a9] rounded heatmap-cell flex items-center justify-center text-white text-[10px]">1.0</div>
+<div class="aspect-square bg-[#336ec1] rounded heatmap-cell flex items-center justify-center text-white text-[10px]">0.72</div>
+<div class="aspect-square bg-[#b6c4ff] rounded heatmap-cell flex items-center justify-center text-primary text-[10px]">0.31</div>
+<div class="aspect-square bg-[#faf8ff] rounded heatmap-cell flex items-center justify-center text-primary text-[10px]">0.02</div>
+<div class="aspect-square bg-[#ffdad6] rounded heatmap-cell flex items-center justify-center text-error text-[10px]">-0.15</div>
+<div class="aspect-square bg-[#336ec1] rounded heatmap-cell flex items-center justify-center text-white text-[10px]">0.72</div>
+<div class="aspect-square bg-[#0047a9] rounded heatmap-cell flex items-center justify-center text-white text-[10px]">1.0</div>
+<div class="aspect-square bg-[#4d86d2] rounded heatmap-cell flex items-center justify-center text-white text-[10px]">0.58</div>
+<div class="aspect-square bg-[#d9e2ff] rounded heatmap-cell flex items-center justify-center text-primary text-[10px]">0.22</div>
+<div class="aspect-square bg-[#faf8ff] rounded heatmap-cell flex items-center justify-center text-primary text-[10px]">0.05</div>
+<div class="aspect-square bg-[#b6c4ff] rounded heatmap-cell flex items-center justify-center text-primary text-[10px]">0.31</div>
+<div class="aspect-square bg-[#4d86d2] rounded heatmap-cell flex items-center justify-center text-white text-[10px]">0.58</div>
+<div class="aspect-square bg-[#0047a9] rounded heatmap-cell flex items-center justify-center text-white text-[10px]">1.0</div>
+<div class="aspect-square bg-[#336ec1] rounded heatmap-cell flex items-center justify-center text-white text-[10px]">0.69</div>
+<div class="aspect-square bg-[#b6c4ff] rounded heatmap-cell flex items-center justify-center text-primary text-[10px]">0.35</div>
+<div class="aspect-square bg-[#faf8ff] rounded heatmap-cell flex items-center justify-center text-primary text-[10px]">0.02</div>
+<div class="aspect-square bg-[#d9e2ff] rounded heatmap-cell flex items-center justify-center text-primary text-[10px]">0.22</div>
+<div class="aspect-square bg-[#336ec1] rounded heatmap-cell flex items-center justify-center text-white text-[10px]">0.69</div>
+<div class="aspect-square bg-[#0047a9] rounded heatmap-cell flex items-center justify-center text-white text-[10px]">1.0</div>
+<div class="aspect-square bg-[#4d86d2] rounded heatmap-cell flex items-center justify-center text-white text-[10px]">0.42</div>
+<div class="aspect-square bg-[#ffdad6] rounded heatmap-cell flex items-center justify-center text-error text-[10px]">-0.15</div>
+<div class="aspect-square bg-[#faf8ff] rounded heatmap-cell flex items-center justify-center text-primary text-[10px]">0.05</div>
+<div class="aspect-square bg-[#b6c4ff] rounded heatmap-cell flex items-center justify-center text-primary text-[10px]">0.35</div>
+<div class="aspect-square bg-[#4d86d2] rounded heatmap-cell flex items-center justify-center text-white text-[10px]">0.42</div>
+<div class="aspect-square bg-[#0047a9] rounded heatmap-cell flex items-center justify-center text-white text-[10px]">1.0</div>
+</div>
+</div>
+</div>
+<!-- Summary Statistics Table -->
+<div class="glass-card rounded-xl overflow-hidden mb-margin-desktop">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h4 class="font-headline-md text-headline-md text-on-surface">Summary Statistics</h4>
+<div class="flex gap-2">
+<div class="relative">
+<input class="pl-9 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg text-body-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none" placeholder="Search columns..." type="text"/>
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-lg py-3 text-label-md font-label-md text-on-surface-variant border-b border-outline-variant">Column Name</th>
+<th class="px-lg py-3 text-label-md font-label-md text-on-surface-variant border-b border-outline-variant">Mean</th>
+<th class="px-lg py-3 text-label-md font-label-md text-on-surface-variant border-b border-outline-variant">Median</th>
+<th class="px-lg py-3 text-label-md font-label-md text-on-surface-variant border-b border-outline-variant">Std Dev</th>
+<th class="px-lg py-3 text-label-md font-label-md text-on-surface-variant border-b border-outline-variant">Min</th>
+<th class="px-lg py-3 text-label-md font-label-md text-on-surface-variant border-b border-outline-variant">Max</th>
+<th class="px-lg py-3 text-label-md font-label-md text-on-surface-variant border-b border-outline-variant">Skewness</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-lg py-4 font-semibold text-body-md text-on-surface">Age</td>
+<td class="px-lg py-4 text-body-md">42.4</td>
+<td class="px-lg py-4 text-body-md">40.0</td>
+<td class="px-lg py-4 text-body-md">12.1</td>
+<td class="px-lg py-4 text-body-md">18</td>
+<td class="px-lg py-4 text-body-md">92</td>
+<td class="px-lg py-4 text-body-md text-green-600">0.24</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-lg py-4 font-semibold text-body-md text-on-surface">Income_USD</td>
+<td class="px-lg py-4 text-body-md">68,230</td>
+<td class="px-lg py-4 text-body-md">55,000</td>
+<td class="px-lg py-4 text-body-md">24,500</td>
+<td class="px-lg py-4 text-body-md">12,000</td>
+<td class="px-lg py-4 text-body-md">450,000</td>
+<td class="px-lg py-4 text-body-md text-error">1.82</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-lg py-4 font-semibold text-body-md text-on-surface">Session_Time</td>
+<td class="px-lg py-4 text-body-md">14.2</td>
+<td class="px-lg py-4 text-body-md">12.5</td>
+<td class="px-lg py-4 text-body-md">8.4</td>
+<td class="px-lg py-4 text-body-md">0.2</td>
+<td class="px-lg py-4 text-body-md">120.5</td>
+<td class="px-lg py-4 text-body-md text-green-600">0.45</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-lg py-4 font-semibold text-body-md text-on-surface">Click_Rate</td>
+<td class="px-lg py-4 text-body-md">0.12</td>
+<td class="px-lg py-4 text-body-md">0.08</td>
+<td class="px-lg py-4 text-body-md">0.05</td>
+<td class="px-lg py-4 text-body-md">0.01</td>
+<td class="px-lg py-4 text-body-md">0.85</td>
+<td class="px-lg py-4 text-body-md text-error">2.10</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-md bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<span class="text-label-sm text-on-surface-variant">Showing 4 of 10 numerical columns</span>
+<div class="flex gap-base">
+<button class="px-3 py-1 border border-outline-variant rounded hover:bg-surface-container-high transition-colors text-label-sm">Previous</button>
+<button class="px-3 py-1 bg-primary text-white rounded hover:brightness-110 transition-colors text-label-sm">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for heatmap cells
+        document.querySelectorAll('.heatmap-cell').forEach(cell => {
+            cell.addEventListener('mouseenter', () => {
+                const val = cell.innerText;
+                if(val) {
+                    // Could trigger a tooltip here
+                }
+            });
+        });
+
+        // Simulating some loading states or dynamic data
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('Unified Mentor EDA Dashboard initialized.');
+            // Animation logic could go here if needed for chart scaling
+        });
+    </script>
+</body></html>

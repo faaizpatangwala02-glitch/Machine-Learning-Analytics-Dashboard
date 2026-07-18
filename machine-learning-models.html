@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Machine Learning Models | Unified Mentor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#ededf8",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#00164e",
+                    "primary-container": "#0b5ed7",
+                    "tertiary-container": "#b04100",
+                    "primary-fixed-dim": "#b0c6ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e7e7f2",
+                    "primary-fixed": "#d9e2ff",
+                    "on-background": "#191b23",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb597",
+                    "secondary-fixed-dim": "#b6c4ff",
+                    "on-primary-fixed-variant": "#00419d",
+                    "on-primary-fixed": "#001945",
+                    "surface": "#faf8ff",
+                    "inverse-primary": "#b0c6ff",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#ffdccf",
+                    "surface-bright": "#faf8ff",
+                    "inverse-surface": "#2e3038",
+                    "surface-dim": "#d8d9e4",
+                    "on-surface": "#191b23",
+                    "on-tertiary-fixed-variant": "#7e2c00",
+                    "surface-container-highest": "#e1e2ec",
+                    "secondary": "#4059aa",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#8fa7fe",
+                    "inverse-on-surface": "#eff0fb",
+                    "outline-variant": "#c2c6d6",
+                    "background": "#faf8ff",
+                    "on-secondary-container": "#1d3989",
+                    "tertiary": "#883100",
+                    "secondary-fixed": "#dce1ff",
+                    "surface-container-low": "#f2f3fd",
+                    "outline": "#737785",
+                    "on-primary-container": "#dae2ff",
+                    "tertiary-fixed": "#ffdbcd",
+                    "primary": "#0047a9",
+                    "on-surface-variant": "#424654",
+                    "surface-tint": "#0057cc",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#264191",
+                    "surface-variant": "#e1e2ec"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "2xl": "48px",
+                    "base": "8px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "margin-desktop": "32px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface dark:bg-surface-container-low border-r border-outline-variant flex flex-col py-lg space-y-base z-50">
+<div class="px-lg pb-xl">
+<div class="flex items-center space-x-md">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Unified Mentor</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Enterprise Analytics</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-xs overflow-y-auto custom-scrollbar">
+<a class="flex items-center px-lg py-md text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all font-body-md text-body-md" href="dashboard.html">
+<span class="material-symbols-outlined mr-md">dashboard</span> Dashboard Overview
+            </a>
+<a class="flex items-center px-lg py-md text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all font-body-md text-body-md" href="dataset-management.html">
+<span class="material-symbols-outlined mr-md">database</span> Dataset Management
+            </a>
+<a class="flex items-center px-lg py-md text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all font-body-md text-body-md" href="data-cleaning.html">
+<span class="material-symbols-outlined mr-md">cleaning_services</span> Data Cleaning
+            </a>
+<a class="flex items-center px-lg py-md text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all font-body-md text-body-md" href="eda.html">
+<span class="material-symbols-outlined mr-md">analytics</span> EDA
+            </a>
+<a class="flex items-center px-lg py-md text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all font-body-md text-body-md" href="feature-engineering.html">
+<span class="material-symbols-outlined mr-md">account_tree</span> Feature Engineering
+            </a>
+<a aria-current="page" class="flex items-center px-lg py-md bg-primary-container text-on-primary-container font-semibold rounded-lg mx-2 transition-all font-body-md text-body-md" href="machine-learning-models.html">
+<span class="material-symbols-outlined mr-md">model_training</span> Machine Learning Models
+            </a>
+<a class="flex items-center px-lg py-md text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all font-body-md text-body-md" href="model-evaluation.html">
+<span class="material-symbols-outlined mr-md">fact_check</span> Model Evaluation
+            </a>
+<a class="flex items-center px-lg py-md text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all font-body-md text-body-md" href="prediction-dashboard.html">
+<span class="material-symbols-outlined mr-md">online_prediction</span> Prediction Dashboard
+            </a>
+<a class="flex items-center px-lg py-md text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all font-body-md text-body-md" href="reports-export.html">
+<span class="material-symbols-outlined mr-md">description</span> Reports &amp; Export
+            </a>
+</nav>
+<div class="pt-base border-t border-outline-variant">
+<a class="flex items-center px-lg py-md text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all font-body-md text-body-md" href="settings.html">
+<span class="material-symbols-outlined mr-md">settings</span> Settings
+            </a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="ml-[280px] min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="h-16 px-margin-desktop w-full bg-surface shadow-sm flex justify-between items-center sticky top-0 z-40">
+<div class="flex items-center bg-surface-container-low px-md py-xs rounded-full w-96 border border-outline-variant">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-body-md px-base" placeholder="Search models, datasets or logs..." type="text"/>
+</div>
+<div class="flex items-center space-x-lg">
+<div class="flex space-x-md items-center">
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors flex items-center justify-center relative">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container-high transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">help</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center space-x-md">
+<div class="text-right">
+<p class="font-label-md text-label-md font-bold text-on-surface">Admin User</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Administrator</p>
+</div>
+<img class="w-10 h-10 rounded-full border border-outline-variant" data-alt="A high-quality professional portrait of a business executive for a corporate avatar placeholder, set against a clean, softly lit studio background with professional lighting and neutral tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0m9tAfyuJ8CKsK5KLTNHv95-fTgxQ-q53uMtMJ5rFRs2cNoDXA_pBFV81E7-cpQBCf05Tee_CIX3MOGmFjUk6wD2BebY6w7AlcExOVGSgCdxjE6fIZurX9WEpRVEvH-wngUqL749uL3mLQ4CTEp69NK2s9q47ApJ3d0jjhMgtis68Xy7FwyFFkGABcwpTopNPoD-o3oyjyrKr5XZZLk4uLOdHG6w9O5RxEMTKkA1z41gvTqec5LLpiA"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="p-margin-desktop flex-1">
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface">7. Machine Learning Models</h2>
+<p class="text-on-surface-variant font-body-md mt-1">Configure and train predictive models on your prepared datasets.</p>
+</div>
+<div class="flex space-x-md">
+<button class="px-lg py-md bg-white border border-outline-variant text-on-surface rounded-lg font-label-md hover:bg-surface-container transition-all flex items-center">
+<span class="material-symbols-outlined mr-xs">history</span> View Logs
+                    </button>
+<button class="px-lg py-md bg-primary text-white rounded-lg font-label-md hover:bg-opacity-90 transition-all flex items-center shadow-lg">
+<span class="material-symbols-outlined mr-xs">play_arrow</span> Start Training
+                    </button>
+</div>
+</div>
+<!-- Summary Cards -->
+<div class="grid grid-cols-4 gap-lg mb-xl">
+<div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant flex items-center justify-between">
+<div>
+<p class="font-label-md text-on-surface-variant uppercase tracking-tight">Available Models</p>
+<h3 class="font-headline-xl text-headline-xl text-primary mt-xs">7</h3>
+<p class="font-label-sm text-on-surface-variant">Total Algorithms</p>
+</div>
+<div class="w-12 h-12 bg-primary-container bg-opacity-10 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[32px]">hub</span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant flex items-center justify-between">
+<div>
+<p class="font-label-md text-on-surface-variant uppercase tracking-tight">Training Status</p>
+<h3 class="font-headline-xl text-headline-xl text-secondary mt-xs">3 / 7</h3>
+<p class="font-label-sm text-on-surface-variant">Models Trained</p>
+</div>
+<div class="w-12 h-12 bg-secondary-container bg-opacity-10 rounded-xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[32px]">model_training</span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant flex items-center justify-between">
+<div>
+<p class="font-label-md text-on-surface-variant uppercase tracking-tight">Best Accuracy</p>
+<h3 class="font-headline-xl text-headline-xl text-primary mt-xs">93.67%</h3>
+<p class="font-label-sm text-on-surface-variant">Random Forest</p>
+</div>
+<div class="w-12 h-12 bg-primary-container bg-opacity-10 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[32px]">verified</span>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant flex items-center justify-between">
+<div>
+<p class="font-label-md text-on-surface-variant uppercase tracking-tight">Last Training Date</p>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mt-xs">12 May 2024</h3>
+<p class="font-label-sm text-on-surface-variant">10:45 AM</p>
+</div>
+<div class="w-12 h-12 bg-surface-container-high rounded-xl flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[32px]">calendar_today</span>
+</div>
+</div>
+</div>
+<!-- Core Interface -->
+<div class="bento-grid">
+<!-- Model Selection Grid (Left) -->
+<div class="col-span-12 lg:col-span-8 space-y-lg">
+<div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant">
+<h4 class="font-headline-md text-headline-md mb-lg">Select Algorithm</h4>
+<div class="grid grid-cols-4 gap-md">
+<!-- Algorithm Item -->
+<button class="p-lg rounded-xl border border-outline-variant hover:border-primary hover:bg-primary-fixed-dim transition-all text-center flex flex-col items-center group">
+<div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center text-primary mb-md group-hover:bg-white">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<p class="font-label-md text-on-surface">Linear Regression</p>
+</button>
+<button class="p-lg rounded-xl border border-outline-variant hover:border-primary hover:bg-primary-fixed-dim transition-all text-center flex flex-col items-center group">
+<div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center text-primary mb-md group-hover:bg-white">
+<span class="material-symbols-outlined">analytics</span>
+</div>
+<p class="font-label-md text-on-surface">Ridge Regression</p>
+</button>
+<button class="p-lg rounded-xl border border-outline-variant hover:border-primary hover:bg-primary-fixed-dim transition-all text-center flex flex-col items-center group">
+<div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center text-primary mb-md group-hover:bg-white">
+<span class="material-symbols-outlined">mediation</span>
+</div>
+<p class="font-label-md text-on-surface">Lasso Regression</p>
+</button>
+<button class="p-lg rounded-xl border border-outline-variant hover:border-primary hover:bg-primary-fixed-dim transition-all text-center flex flex-col items-center group">
+<div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center text-primary mb-md group-hover:bg-white">
+<span class="material-symbols-outlined">account_tree</span>
+</div>
+<p class="font-label-md text-on-surface">Decision Tree</p>
+</button>
+<!-- Selected State -->
+<button class="p-lg rounded-xl border-2 border-primary bg-primary-container bg-opacity-10 text-center flex flex-col items-center relative">
+<div class="absolute top-2 right-2 text-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-primary mb-md shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">forest</span>
+</div>
+<p class="font-label-md text-primary font-bold">Random Forest</p>
+</button>
+<button class="p-lg rounded-xl border border-outline-variant hover:border-primary hover:bg-primary-fixed-dim transition-all text-center flex flex-col items-center group">
+<div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center text-primary mb-md group-hover:bg-white">
+<span class="material-symbols-outlined">electric_bolt</span>
+</div>
+<p class="font-label-md text-on-surface">Gradient Boosting</p>
+</button>
+<button class="p-lg rounded-xl border border-outline-variant hover:border-primary hover:bg-primary-fixed-dim transition-all text-center flex flex-col items-center group">
+<div class="w-12 h-12 bg-surface-container-low rounded-lg flex items-center justify-center text-primary mb-md group-hover:bg-white">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<p class="font-label-md text-on-surface">XGBoost</p>
+</button>
+<div class="p-lg rounded-xl border border-dashed border-outline-variant flex flex-col items-center justify-center text-outline cursor-not-allowed">
+<span class="material-symbols-outlined mb-xs">add</span>
+<p class="font-label-sm">More Soon</p>
+</div>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant">
+<div class="flex justify-between items-center mb-lg">
+<h4 class="font-headline-md text-headline-md">Training Configuration</h4>
+<span class="px-base py-1 bg-surface-container-highest text-on-surface-variant font-label-sm rounded uppercase tracking-wider">Expert Mode</span>
+</div>
+<div class="grid grid-cols-2 gap-lg">
+<div class="space-y-md">
+<label class="font-label-sm text-on-surface-variant">Select Dataset</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg text-body-md py-md px-lg focus:ring-primary focus:border-primary">
+<option>Students_Data_Cleaned.csv</option>
+<option>Market_Trends_Processed.csv</option>
+</select>
+</div>
+<div class="space-y-md">
+<label class="font-label-sm text-on-surface-variant">Target Variable</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg text-body-md py-md px-lg focus:ring-primary focus:border-primary">
+<option>Enrollment</option>
+<option>Retention_Rate</option>
+</select>
+</div>
+<div class="col-span-2 space-y-md">
+<div class="flex justify-between items-center">
+<label class="font-label-sm text-on-surface-variant">Train / Test Split</label>
+<span class="font-label-md text-primary font-bold">80% / 20%</span>
+</div>
+<input class="w-full h-2 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+</div>
+<div class="space-y-md">
+<label class="font-label-sm text-on-surface-variant">Cross Validation</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg text-body-md py-md px-lg focus:ring-primary focus:border-primary">
+<option>5 Folds</option>
+<option>10 Folds</option>
+</select>
+</div>
+<div class="space-y-md">
+<label class="font-label-sm text-on-surface-variant">Optimization Metric</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg text-body-md py-md px-lg focus:ring-primary focus:border-primary">
+<option>Accuracy</option>
+<option>F1 Score</option>
+</select>
+</div>
+</div>
+<div class="mt-lg pt-lg border-t border-outline-variant">
+<button class="flex items-center text-primary font-label-md hover:underline">
+<span class="material-symbols-outlined mr-xs">settings_suggest</span> Advanced Hyperparameters
+                                <span class="material-symbols-outlined ml-base text-sm">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Live Training & Logs (Right) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col space-y-lg">
+<div class="bg-white rounded-xl shadow-sm border border-outline-variant flex flex-col h-full overflow-hidden">
+<div class="p-lg bg-surface-container-low border-b border-outline-variant flex justify-between items-center">
+<div>
+<h4 class="font-headline-md text-headline-md">Training Progress</h4>
+<p class="font-label-sm text-on-surface-variant">Random Forest Classifier</p>
+</div>
+<span class="px-base py-1 bg-primary text-white text-[10px] font-bold rounded uppercase animate-pulse">Live</span>
+</div>
+<div class="p-lg space-y-xl flex-1 overflow-y-auto custom-scrollbar">
+<div class="space-y-md">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-md text-on-surface">Epoch 14/100</span>
+<span class="font-label-md text-primary font-bold">68%</span>
+</div>
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-1000" style="width: 68%;"></div>
+</div>
+<div class="flex justify-between text-[11px] text-on-surface-variant mt-xs">
+<span>Elapsed: 00:02:45</span>
+<span>Estimated: 00:01:15</span>
+</div>
+</div>
+<div class="space-y-md">
+<h5 class="font-label-md text-on-surface uppercase tracking-wider">Training Logs</h5>
+<div class="bg-background rounded-lg p-md border border-outline-variant h-64 overflow-y-auto font-mono text-[11px] leading-relaxed custom-scrollbar">
+<div class="flex space-x-md text-secondary">
+<span class="shrink-0 opacity-60">10:42:15 AM</span>
+<p><span class="font-bold">[INFO]</span> Data preprocessing completed successfully.</p>
+</div>
+<div class="flex space-x-md text-secondary mt-base">
+<span class="shrink-0 opacity-60">10:42:20 AM</span>
+<p><span class="font-bold">[INFO]</span> Feature engineering pipeline applied.</p>
+</div>
+<div class="flex space-x-md text-secondary mt-base">
+<span class="shrink-0 opacity-60">10:42:25 AM</span>
+<p><span class="font-bold">[INFO]</span> Training started for Random Forest.</p>
+</div>
+<div class="flex space-x-md text-secondary mt-base">
+<span class="shrink-0 opacity-60">10:43:00 AM</span>
+<p><span class="font-bold">[STATUS]</span> Building trees (120/200)...</p>
+</div>
+<div class="flex space-x-md text-primary mt-base animate-pulse">
+<span class="shrink-0 opacity-60">10:45:00 AM</span>
+<p><span class="font-bold">[PROCESS]</span> Evaluating model accuracy on validation set...</p>
+</div>
+<div class="flex space-x-md text-secondary mt-base opacity-40">
+<span class="shrink-0 opacity-60">--:--:--</span>
+<p>... Waiting for next heartbeat</p>
+</div>
+</div>
+</div>
+<div class="bg-primary-container bg-opacity-5 p-md rounded-lg border border-primary-container border-opacity-20">
+<div class="flex items-center space-x-md mb-base">
+<span class="material-symbols-outlined text-primary text-sm">info</span>
+<p class="font-label-sm text-on-primary-container font-bold">Optimization Tip</p>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">Consider increasing 'max_depth' if model underfits the training data during validation.</p>
+</div>
+</div>
+<div class="p-lg bg-surface-container-high border-t border-outline-variant flex flex-col space-y-md">
+<div class="flex space-x-md">
+<button class="flex-1 py-md bg-error text-white rounded-lg font-label-md hover:bg-opacity-90 transition-all flex items-center justify-center">
+<span class="material-symbols-outlined mr-xs">stop_circle</span> Stop Training
+                                </button>
+<button class="flex-1 py-md bg-white border border-outline-variant text-on-surface rounded-lg font-label-md hover:bg-surface-container-low transition-all flex items-center justify-center opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined mr-xs">save</span> Save Model
+                                </button>
+</div>
+<button class="w-full py-md bg-primary text-white rounded-lg font-label-md hover:bg-opacity-90 transition-all flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined mr-xs">visibility</span> View Metrics
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Recently Trained Section -->
+<div class="mt-xl">
+<h4 class="font-headline-md text-headline-md mb-lg">Recently Trained Models</h4>
+<div class="bg-white rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-lg py-md font-label-md text-on-surface-variant">MODEL NAME</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant">ALGORITHM</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant">ACCURACY</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant">STATUS</th>
+<th class="px-lg py-md font-label-md text-on-surface-variant">ACTIONS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-lg font-body-md text-on-surface font-semibold">student_performance_v2</td>
+<td class="px-lg py-lg font-body-md text-on-surface-variant">Random Forest</td>
+<td class="px-lg py-lg font-body-md text-primary font-bold">93.67%</td>
+<td class="px-lg py-lg">
+<span class="px-base py-xs bg-primary-container bg-opacity-10 text-primary text-[10px] font-bold rounded uppercase">Deployed</span>
+</td>
+<td class="px-lg py-lg">
+<div class="flex space-x-md">
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">download</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-lg py-lg font-body-md text-on-surface font-semibold">baseline_linear_v1</td>
+<td class="px-lg py-lg font-body-md text-on-surface-variant">Linear Regression</td>
+<td class="px-lg py-lg font-body-md text-on-surface-variant font-bold">88.42%</td>
+<td class="px-lg py-lg">
+<span class="px-base py-xs bg-surface-container-highest text-on-surface-variant text-[10px] font-bold rounded uppercase">Archive</span>
+</td>
+<td class="px-lg py-lg">
+<div class="flex space-x-md">
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">visibility</span>
+</button>
+<button class="w-8 h-8 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary hover:text-white transition-all">
+<span class="material-symbols-outlined text-sm">download</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Footer Overlay (Optional Task-focused hint) -->
+<div class="px-margin-desktop py-md border-t border-outline-variant bg-white flex justify-between items-center mt-auto">
+<p class="font-label-sm text-on-surface-variant">Unified Mentor Enterprise AI Module v2.4.0</p>
+<div class="flex space-x-lg">
+<a class="font-label-sm text-primary hover:underline" href="javascript:void(0)" title="Demo UI only">Documentation</a>
+<a class="font-label-sm text-primary hover:underline" href="javascript:void(0)" title="Demo UI only">API Support</a>
+</div>
+</div>
+</div>
+<script>
+        // Micro-interaction: Progress bar simulation
+        let progress = 68;
+        const progressBar = document.querySelector('.bg-primary.rounded-full');
+        const progressText = document.querySelector('.text-primary.font-bold');
+
+        setInterval(() => {
+            if(progress < 100) {
+                progress += Math.random() * 0.1;
+                if(progressBar) progressBar.style.width = `${Math.min(progress, 100)}%`;
+                if(progressText) progressText.innerText = `${Math.floor(Math.min(progress, 100))}%`;
+            }
+        }, 1500);
+    </script>
+</body></html>

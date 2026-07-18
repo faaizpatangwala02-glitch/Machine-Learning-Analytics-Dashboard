@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - Unified Mentor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#4059aa",
+                        "on-tertiary-fixed": "#360f00",
+                        "on-tertiary-fixed-variant": "#7e2c00",
+                        "surface-dim": "#d8d9e4",
+                        "on-surface": "#191b23",
+                        "surface-container-highest": "#e1e2ec",
+                        "background": "#faf8ff",
+                        "outline-variant": "#c2c6d6",
+                        "tertiary": "#883100",
+                        "on-secondary-container": "#1d3989",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eff0fb",
+                        "secondary-container": "#8fa7fe",
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-primary-container": "#dae2ff",
+                        "surface-tint": "#0057cc",
+                        "primary": "#0047a9",
+                        "on-surface-variant": "#424654",
+                        "secondary-fixed": "#dce1ff",
+                        "surface-container-low": "#f2f3fd",
+                        "outline": "#737785",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e1e2ec",
+                        "on-secondary-fixed-variant": "#264191",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#ededf8",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e7e7f2",
+                        "primary-fixed": "#d9e2ff",
+                        "on-background": "#191b23",
+                        "tertiary-fixed-dim": "#ffb597",
+                        "on-secondary": "#ffffff",
+                        "primary-container": "#0b5ed7",
+                        "on-secondary-fixed": "#00164e",
+                        "tertiary-container": "#b04100",
+                        "primary-fixed-dim": "#b0c6ff",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#b0c6ff",
+                        "surface": "#faf8ff",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "on-primary-fixed": "#001945",
+                        "on-primary-fixed-variant": "#00419d",
+                        "surface-bright": "#faf8ff",
+                        "inverse-surface": "#2e3038",
+                        "on-tertiary-container": "#ffdccf",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "md": "16px",
+                        "margin-desktop": "32px",
+                        "xl": "32px",
+                        "margin-mobile": "16px",
+                        "2xl": "48px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .card-shadow {
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="text-on-surface overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed h-full w-[280px] left-0 top-0 bg-surface-container-lowest border-r border-outline-variant flex flex-col z-50">
+<div class="px-xl py-md mb-md">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">Unified Mentor</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Enterprise ML Platform</p>
+</div>
+<nav class="flex-1 overflow-y-auto px-md scrollbar-hide space-y-1">
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-body-md font-body-md">Dashboard Overview</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="dataset-management.html">
+<span class="material-symbols-outlined">database</span>
+<span class="text-body-md font-body-md">Dataset Management</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="data-cleaning.html">
+<span class="material-symbols-outlined">cleaning_services</span>
+<span class="text-body-md font-body-md">Data Cleaning</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="eda.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-body-md font-body-md">EDA</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="feature-engineering.html">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="text-body-md font-body-md">Feature Engineering</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="machine-learning-models.html">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-body-md font-body-md">Machine Learning Models</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="model-evaluation.html">
+<span class="material-symbols-outlined">assessment</span>
+<span class="text-body-md font-body-md">Model Evaluation</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="prediction-dashboard.html">
+<span class="material-symbols-outlined">online_prediction</span>
+<span class="text-body-md font-body-md">Prediction Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-200" href="reports-export.html">
+<span class="material-symbols-outlined">description</span>
+<span class="text-body-md font-body-md">Reports &amp; Export</span>
+</a>
+<a aria-current="page" class="flex items-center gap-md px-md py-sm rounded-lg text-primary bg-primary-container/10 font-semibold shadow-sm transition-opacity" href="settings.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-body-md font-body-md">Settings</span>
+</a>
+</nav>
+<div class="p-md border-t border-outline-variant">
+<div class="flex items-center gap-md p-sm rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">AU</div>
+<div class="flex-1 min-w-0">
+<p class="text-body-md font-semibold truncate">Admin User</p>
+<p class="text-label-sm text-on-surface-variant truncate">admin@unifiedmentor.com</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-280px)] z-40 bg-surface-container-lowest/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex justify-between items-center h-16 px-xl">
+<div class="flex-1 max-w-xl">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg text-body-md focus:ring-2 focus:ring-primary/20 transition-shadow outline-none" placeholder="Search parameters, team members, or system logs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg ml-xl">
+<button class="p-sm rounded-lg hover:bg-surface-container-high transition-all text-on-surface-variant relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface-container-lowest"></span>
+</button>
+<button class="p-sm rounded-lg hover:bg-surface-container-high transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-sm"></div>
+<img class="w-10 h-10 rounded-full object-cover border-2 border-primary/20" data-alt="A professional headshot of a female technology executive in her late 30s, looking confidently at the camera. She is wearing a modern charcoal blazer over a white blouse. The background is a blurred high-tech office with cool blue and white tones. The lighting is soft and directional, highlighting her professional demeanor in a high-key, modern SaaS interface style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKGwJwmkZxioYvAlNf9AMPq95fKA_t7J4gNdSFnUpK7YKfZsWGjsvqM54YSNt0Ick92o14nVhxtKDpMW9sCa9TpJ3M2KxM8RAki1QbzPYUS37q2xCV5un0ci0bQxsO70Q44xdttuU-aM0JCQaKs22Ythalv40cNJ7HvHBrDTct7EeQeLPZChDO6V_SUFqgtoz5MTIDwgbaDioCGeJuShkJ6hLtXTIzV3yJOQmsME0a8JF3AkmKEqK33g"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-[280px] pt-16 h-screen overflow-y-auto">
+<div class="p-xl max-w-[1440px] mx-auto">
+<!-- Breadcrumbs / Page Header -->
+<div class="mb-xl">
+<nav class="flex items-center gap-xs text-label-md text-on-surface-variant mb-sm">
+<span>Settings</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Profile Information</span>
+</nav>
+<h2 class="text-headline-xl font-headline-xl text-on-surface">Platform Settings</h2>
+<p class="text-body-lg text-on-surface-variant">Manage your account preferences, security credentials, and organization details.</p>
+</div>
+<!-- Settings Layout Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Settings Menu (Tabs) -->
+<nav class="col-span-3 space-y-2">
+<button class="w-full flex items-center justify-between p-md rounded-xl bg-primary text-white font-semibold shadow-sm transition-all text-left">
+<span class="text-body-md">Profile Information</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-md rounded-xl bg-white hover:bg-surface-container-high text-on-surface-variant transition-all text-left card-shadow">
+<span class="text-body-md">Account Settings</span>
+<span class="material-symbols-outlined text-[18px] opacity-40">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-md rounded-xl bg-white hover:bg-surface-container-high text-on-surface-variant transition-all text-left card-shadow">
+<span class="text-body-md">Security &amp; Password</span>
+<span class="material-symbols-outlined text-[18px] opacity-40">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-md rounded-xl bg-white hover:bg-surface-container-high text-on-surface-variant transition-all text-left card-shadow">
+<span class="text-body-md">Notification Preferences</span>
+<span class="material-symbols-outlined text-[18px] opacity-40">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-md rounded-xl bg-white hover:bg-surface-container-high text-on-surface-variant transition-all text-left card-shadow">
+<span class="text-body-md">Data &amp; Storage</span>
+<span class="material-symbols-outlined text-[18px] opacity-40">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-md rounded-xl bg-white hover:bg-surface-container-high text-on-surface-variant transition-all text-left card-shadow">
+<span class="text-body-md">Team Management</span>
+<span class="material-symbols-outlined text-[18px] opacity-40">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-md rounded-xl bg-white hover:bg-surface-container-high text-on-surface-variant transition-all text-left card-shadow">
+<span class="text-body-md">API &amp; Integrations</span>
+<span class="material-symbols-outlined text-[18px] opacity-40">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-md rounded-xl bg-white hover:bg-surface-container-high text-on-surface-variant transition-all text-left card-shadow">
+<span class="text-body-md">System Preferences</span>
+<span class="material-symbols-outlined text-[18px] opacity-40">chevron_right</span>
+</button>
+</nav>
+<!-- Main Panel -->
+<div class="col-span-9 space-y-lg">
+<!-- Profile Form Card -->
+<section class="bg-white rounded-[16px] p-xl card-shadow border border-outline-variant/10">
+<div class="flex items-start justify-between mb-2xl">
+<div class="flex items-center gap-xl">
+<div class="relative group">
+<div class="w-24 h-24 rounded-full overflow-hidden border-4 border-primary/10">
+<img class="w-full h-full object-cover" data-alt="Close-up profile photo of a professional woman with a friendly smile, dark hair pulled back, wearing a minimalist white shirt. High-key lighting, soft shadows, clean corporate aesthetic, shot on a 85mm lens with a shallow depth of field. The palette is dominated by soft whites and subtle grays to match a premium enterprise SaaS environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuChpGfoy6umYFKyYXoDgZKdB3qrWe7CGMf7hZqE2E9V7lO7av1PykIFZwwn4HkBoFdYMBHj-OBVKECCvSY8vOxN3u981I3LiL6H-G68_6XyI2aIGKZa2e9yCxV0PPvbS54dLAglRoiFKTINGbRGEwiyAOx0Mver443bSO2diUSArvV17sH6JUY401Ox7e_wi-GqjRFcyME9GyChV3HBMJxoOCSlOzHFzxjyBCvYKyP2bFRvtX1jfemZog"/>
+</div>
+<button class="absolute bottom-0 right-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center shadow-lg border-2 border-white hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+</button>
+</div>
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Profile Information</h3>
+<p class="text-body-md text-on-surface-variant">Update your photo and personal details here.</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="px-md py-sm bg-surface-container-low hover:bg-surface-container-high text-on-surface font-semibold rounded-lg transition-colors">
+                                    Remove Photo
+                                </button>
+<button class="px-md py-sm bg-primary text-white font-semibold rounded-lg hover:bg-primary/90 transition-colors">
+                                    Change Photo
+                                </button>
+</div>
+</div>
+<!-- Form Grid -->
+<div class="grid grid-cols-2 gap-xl">
+<div class="space-y-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Full Name</label>
+<input class="w-full p-md bg-white border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" type="text" value="Admin User"/>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Email Address</label>
+<input class="w-full p-md bg-white border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" type="email" value="admin@unifiedmentor.com"/>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Phone Number</label>
+<input class="w-full p-md bg-white border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" type="tel" value="+1 (555) 000-1234"/>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Department</label>
+<select class="w-full p-md bg-white border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all">
+<option selected="">Data Science</option>
+<option>Engineering</option>
+<option>Product Management</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Role</label>
+<input class="w-full p-md bg-surface-container-low border border-outline-variant rounded-lg text-body-md text-on-surface-variant cursor-not-allowed" readonly="" type="text" value="Administrator"/>
+</div>
+</div>
+<div class="col-span-2 space-y-xs">
+<label class="text-label-sm font-label-sm text-on-surface-variant">Bio</label>
+<textarea class="w-full p-md bg-white border border-outline-variant rounded-lg text-body-md focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" rows="4">Senior Administrator at Unified Mentor focusing on enterprise-scale machine learning orchestration and automated data cleaning pipelines. Passionate about EDA efficiency and model evaluation standardisation.</textarea>
+</div>
+</div>
+</section>
+<!-- Bottom Grid -->
+<div class="grid grid-cols-2 gap-lg">
+<!-- Account Summary Card -->
+<section class="bg-white rounded-[16px] p-xl card-shadow border border-outline-variant/10">
+<h3 class="text-body-lg font-bold text-on-surface mb-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+                                Account Summary
+                            </h3>
+<div class="space-y-md">
+<div class="flex justify-between items-center py-sm border-b border-outline-variant/10">
+<span class="text-body-md text-on-surface-variant">Plan Type</span>
+<span class="px-sm py-xs bg-tertiary-fixed text-on-tertiary-fixed-variant rounded font-semibold text-label-md">Enterprise</span>
+</div>
+<div class="flex justify-between items-center py-sm border-b border-outline-variant/10">
+<span class="text-body-md text-on-surface-variant">Member Since</span>
+<span class="text-body-md font-semibold">02 Jan 2024</span>
+</div>
+<div class="flex justify-between items-center py-sm border-b border-outline-variant/10">
+<span class="text-body-md text-on-surface-variant">Last Login</span>
+<span class="text-body-md font-semibold">12 May 2024, 09:42 AM</span>
+</div>
+<div class="flex justify-between items-center py-sm">
+<span class="text-body-md text-on-surface-variant">Account Status</span>
+<span class="flex items-center gap-xs text-secondary font-semibold">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                        Active
+                                    </span>
+</div>
+</div>
+</section>
+<!-- Storage Overview Card -->
+<section class="bg-white rounded-[16px] p-xl card-shadow border border-outline-variant/10">
+<h3 class="text-body-lg font-bold text-on-surface mb-lg flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">cloud</span>
+                                Storage Overview
+                            </h3>
+<div class="space-y-xl">
+<div>
+<div class="flex justify-between text-body-md mb-sm">
+<span class="text-on-surface-variant">Current Usage</span>
+<span class="font-bold">2.45 GB / 10 GB</span>
+</div>
+<div class="w-full h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="w-[24.5%] h-full bg-primary rounded-full"></div>
+</div>
+<p class="text-label-sm text-on-surface-variant mt-sm italic">24.5% of total capacity used.</p>
+</div>
+<div class="p-md bg-primary-container/10 rounded-lg flex items-start gap-md">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="text-body-sm text-primary">You have 7.55 GB of free space available for new datasets and models.</p>
+</div>
+<button class="w-full py-md bg-white border border-primary text-primary font-bold rounded-lg hover:bg-primary/5 transition-colors">
+                                    Manage Storage
+                                </button>
+</div>
+</section>
+</div>
+<!-- Footer Actions -->
+<div class="flex items-center justify-end gap-md pt-xl">
+<button class="px-xl py-md bg-white border border-outline-variant text-on-surface-variant font-bold rounded-lg hover:bg-surface-container-high transition-colors">
+                            Reset Settings
+                        </button>
+<button class="px-xl py-md bg-primary-container text-white font-bold rounded-lg hover:scale-[1.02] active:scale-[0.98] transition-all shadow-md">
+                            Save Changes
+                        </button>
+</div>
+<!-- Layout Reference Element (Hidden or subtle) -->
+<div class="mt-2xl rounded-xl overflow-hidden opacity-10 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-700 cursor-help">
+<div class="w-full h-32 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBI90foBbVFlkxvL5nPxVb6RcZpN5Ys3uMQeiGhGkbeXwQI0m1hGzZ5JP4OONc2MYBQbA1XPQi8k-A-q4AAC7eTam39Q046V9yxEjEwX_yMyq0oYErmyv8Ki85on5qGmJqvw3UYNVN80A2fNJ_eliVIimu-2s4S27XSNpjakdyPgXhKsr5KXd7wyudL2LRJS4eB57CRnHuhBnC8iQcWtcGIj4IJ56N_tMqCiKXsgxkrBi2OXWUrCijyL-01PZ2dqvCx5Hg')"></div>
+<p class="text-[10px] text-center p-2 bg-surface-container-high">UI Component Reference Visualization</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple');
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+        
+        // Add active state to sidebar nav
+        const sidebarLinks = document.querySelectorAll('aside nav a');
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                sidebarLinks.forEach(l => {
+                    l.classList.remove('text-primary', 'bg-primary-container/10', 'font-semibold', 'shadow-sm');
+                    l.classList.add('text-on-surface-variant');
+                });
+                this.classList.remove('text-on-surface-variant');
+                this.classList.add('text-primary', 'bg-primary-container/10', 'font-semibold', 'shadow-sm');
+            });
+        });
+    </script>
+</body></html>

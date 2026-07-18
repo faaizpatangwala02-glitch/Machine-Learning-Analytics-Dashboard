@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard Overview - Unified Mentor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "background": "#faf8ff",
+                        "outline-variant": "#c2c6d6",
+                        "surface-dim": "#d8d9e4",
+                        "secondary": "#4059aa",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#b04100",
+                        "on-tertiary-container": "#ffdccf",
+                        "primary-fixed-dim": "#b0c6ff",
+                        "on-surface-variant": "#424654",
+                        "on-primary-container": "#dae2ff",
+                        "on-tertiary-fixed-variant": "#7e2c00",
+                        "on-primary-fixed-variant": "#00419d",
+                        "surface-variant": "#e1e2ec",
+                        "primary-fixed": "#d9e2ff",
+                        "primary": "#0047a9",
+                        "on-error-container": "#93000a",
+                        "surface": "#faf8ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#191b23",
+                        "surface-bright": "#faf8ff",
+                        "secondary-container": "#8fa7fe",
+                        "inverse-surface": "#2e3038",
+                        "on-secondary-container": "#1d3989",
+                        "on-secondary-fixed-variant": "#264191",
+                        "inverse-on-surface": "#eff0fb",
+                        "on-error": "#ffffff",
+                        "surface-container": "#ededf8",
+                        "on-surface": "#191b23",
+                        "primary-container": "#0b5ed7",
+                        "secondary-fixed": "#dce1ff",
+                        "on-secondary-fixed": "#00164e",
+                        "surface-container-high": "#e7e7f2",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb597",
+                        "on-primary-fixed": "#001945",
+                        "tertiary": "#883100",
+                        "surface-container-highest": "#e1e2ec",
+                        "on-tertiary-fixed": "#360f00",
+                        "surface-container-low": "#f2f3fd",
+                        "inverse-primary": "#b0c6ff",
+                        "surface-tint": "#0057cc",
+                        "outline": "#737785",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "2xl": "48px",
+                        "sm": "8px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #F8FAFC; color: #191b23; }
+        .card-shadow { box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05); }
+    </style>
+</head>
+<body class="font-body-md antialiased h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[280px] bg-surface dark:bg-surface-container-low border-r border-outline-variant dark:border-outline flex flex-col py-lg space-y-base z-20">
+<div class="px-gutter mb-xl flex items-center gap-md">
+<div class="w-10 h-10 bg-primary text-on-primary rounded-lg flex items-center justify-center font-bold text-headline-md">U</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Unified Mentor</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Enterprise Analytics</p>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-base">
+<ul class="space-y-sm">
+<li>
+<a aria-current="page" class="flex items-center gap-md px-4 py-3 bg-primary-container text-on-primary-container font-semibold rounded-lg mx-2 transition-all hover:bg-surface-container-highest" href="dashboard.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Dashboard Overview</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all hover:bg-surface-container-highest" href="dataset-management.html">
+<span class="material-symbols-outlined">database</span>
+<span>Dataset Management</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all hover:bg-surface-container-highest" href="data-cleaning.html">
+<span class="material-symbols-outlined">cleaning_services</span>
+<span>Data Cleaning</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all hover:bg-surface-container-highest" href="eda.html">
+<span class="material-symbols-outlined">analytics</span>
+<span>EDA</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all hover:bg-surface-container-highest" href="feature-engineering.html">
+<span class="material-symbols-outlined">account_tree</span>
+<span>Feature Engineering</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all hover:bg-surface-container-highest" href="machine-learning-models.html">
+<span class="material-symbols-outlined">model_training</span>
+<span>Machine Learning Models</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all hover:bg-surface-container-highest" href="model-evaluation.html">
+<span class="material-symbols-outlined">fact_check</span>
+<span>Model Evaluation</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all hover:bg-surface-container-highest" href="prediction-dashboard.html">
+<span class="material-symbols-outlined">online_prediction</span>
+<span>Prediction Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all hover:bg-surface-container-highest" href="reports-export.html">
+<span class="material-symbols-outlined">description</span>
+<span>Reports &amp; Export</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="px-base mt-auto">
+<ul>
+<li>
+<a class="flex items-center gap-md px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mx-2 transition-all hover:bg-surface-container-highest" href="settings.html">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-[280px] h-full flex flex-col overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 px-margin-desktop w-full bg-surface dark:bg-surface-dim shadow-sm z-10 shrink-0">
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface">Dashboard Overview</h2>
+<div class="flex items-center gap-md">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-full text-body-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Search anything..." type="text"/>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="flex items-center gap-md ml-4 border-l border-outline-variant pl-4 cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="Professional corporate headshot of a female executive in a well-lit modern office setting. High key lighting, clean composition, business attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU90ziC5UjCxMcpepsf-zDmKCOHIVSCSPC_XpdHzTOVHbv1_Rvl7EOftcm31xwue68dvVw1PWJXntg6RTIXGwnheDAbIfT2Vj92Gg62Kh0rxKutd6h0jKCLpErkUmoZfPGGKtci6xunsG1lweKvzDpFBerSBmAF5z8L4XkQstLiGvIdpRGKvEDV4nqQq3TMCV0-9u1VhKgFv7g7c9UjYpkjj83Nq6y5E05kzuR58Smwwiw05f3-TmnXQ"/>
+</div>
+<div class="hidden md:block">
+<p class="font-label-md text-label-md font-semibold text-on-surface">Admin User</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Administrator</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex-1 overflow-y-auto p-margin-desktop">
+<div class="max-w-[1440px] mx-auto space-y-gutter">
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-gutter">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg card-shadow border border-outline-variant/50">
+<div class="flex items-center gap-sm mb-md text-primary">
+<span class="material-symbols-outlined bg-primary/10 p-2 rounded-lg">description</span>
+</div>
+<h3 class="font-headline-xl text-headline-xl text-on-surface">12</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">Total Datasets</p>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg card-shadow border border-outline-variant/50">
+<div class="flex items-center gap-sm mb-md text-emerald-600">
+<span class="material-symbols-outlined bg-emerald-100 p-2 rounded-lg">school</span>
+</div>
+<h3 class="font-headline-xl text-headline-xl text-on-surface">1,245</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">Total Courses</p>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg card-shadow border border-outline-variant/50">
+<div class="flex items-center gap-sm mb-md text-blue-600">
+<span class="material-symbols-outlined bg-blue-100 p-2 rounded-lg">group</span>
+</div>
+<h3 class="font-headline-xl text-headline-xl text-on-surface">45,678</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">Total Enrollments</p>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg card-shadow border border-outline-variant/50">
+<div class="flex items-center gap-sm mb-md text-teal-600">
+<span class="material-symbols-outlined bg-teal-100 p-2 rounded-lg">payments</span>
+</div>
+<h3 class="font-headline-xl text-headline-xl text-on-surface">₹ 2.45 Cr</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">Total Revenue</p>
+</div>
+<!-- KPI 5 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg card-shadow border border-outline-variant/50">
+<div class="flex items-center gap-sm mb-md text-purple-600">
+<span class="material-symbols-outlined bg-purple-100 p-2 rounded-lg">star</span>
+</div>
+<h3 class="font-headline-xl text-headline-xl text-on-surface">4.35 / 5</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">Average Rating</p>
+</div>
+<!-- KPI 6 -->
+<div class="bg-surface-container-lowest rounded-xl p-lg card-shadow border border-outline-variant/50">
+<div class="flex items-center gap-sm mb-md text-orange-600">
+<span class="material-symbols-outlined bg-orange-100 p-2 rounded-lg">model_training</span>
+</div>
+<h3 class="font-headline-xl text-headline-xl text-on-surface">6</h3>
+<p class="font-label-md text-label-md text-on-surface-variant mt-xs">Active Models</p>
+</div>
+</div>
+<!-- Charts Row -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Revenue Trend -->
+<div class="bg-surface-container-lowest rounded-xl p-lg card-shadow border border-outline-variant/50">
+<div class="flex justify-between items-center mb-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface">Revenue Trend</h3>
+<select class="text-body-sm border-outline-variant rounded-md py-1 pl-3 pr-8 focus:ring-primary focus:border-primary">
+<option>This Year</option>
+</select>
+</div>
+<div class="h-64 relative w-full rounded-lg overflow-hidden bg-slate-50 border border-slate-100 flex items-end px-4 pb-8 pt-4">
+<!-- SVG Chart Placeholder -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 500 200">
+<polyline fill="none" points="0,150 50,100 100,120 150,90 200,100 250,70 300,110 350,80 400,100 450,50 500,80" stroke="#0b5ed7" stroke-width="2"></polyline>
+<g class="text-[10px] fill-on-surface-variant" font-family="Inter">
+<text x="0" y="200">Jan</text>
+<text x="50" y="200">Feb</text>
+<text x="100" y="200">Mar</text>
+<text x="150" y="200">Apr</text>
+<text x="200" y="200">May</text>
+<text x="250" y="200">Jun</text>
+<text x="300" y="200">Jul</text>
+<text x="350" y="200">Aug</text>
+<text x="400" y="200">Sep</text>
+<text x="450" y="200">Oct</text>
+<text x="500" y="200">Nov</text>
+</g>
+</svg>
+</div>
+</div>
+<!-- Enrollment Trend -->
+<div class="bg-surface-container-lowest rounded-xl p-lg card-shadow border border-outline-variant/50">
+<div class="flex justify-between items-center mb-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface">Enrollment Trend</h3>
+<select class="text-body-sm border-outline-variant rounded-md py-1 pl-3 pr-8 focus:ring-primary focus:border-primary">
+<option>This Year</option>
+</select>
+</div>
+<div class="h-64 relative w-full rounded-lg overflow-hidden bg-slate-50 border border-slate-100 flex items-end px-4 pb-8 pt-4">
+<!-- SVG Chart Placeholder -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 500 200">
+<polygon fill="rgba(16, 185, 129, 0.2)" points="0,200 0,180 50,160 100,180 150,120 200,140 250,80 300,150 350,100 400,120 450,60 500,90 500,200" stroke="#10b981" stroke-width="2"></polygon>
+<g class="text-[10px] fill-on-surface-variant" font-family="Inter">
+<text x="0" y="200">Jan</text>
+<text x="50" y="200">Feb</text>
+<text x="100" y="200">Mar</text>
+<text x="150" y="200">Apr</text>
+<text x="200" y="200">May</text>
+<text x="250" y="200">Jun</text>
+<text x="300" y="200">Jul</text>
+<text x="350" y="200">Aug</text>
+<text x="400" y="200">Sep</text>
+<text x="450" y="200">Oct</text>
+<text x="500" y="200">Nov</text>
+</g>
+</svg>
+</div>
+</div>
+</div>
+<!-- Bottom Row -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Top Categories -->
+<div class="bg-surface-container-lowest rounded-xl p-lg card-shadow border border-outline-variant/50 lg:col-span-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xl">Top Categories by Enrollments</h3>
+<div class="flex items-center gap-lg">
+<div class="relative w-32 h-32 flex-shrink-0">
+<svg class="w-full h-full" viewbox="0 0 36 36">
+<path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#e1e2ec" stroke-width="4"></path>
+<path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#0b5ed7" stroke-dasharray="38, 100" stroke-width="4"></path>
+<path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#8fa7fe" stroke-dasharray="24, 100" stroke-dashoffset="-38" stroke-width="4"></path>
+</svg>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex justify-between items-center text-body-sm">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#0b5ed7]"></span>Data Science</div>
+<span class="font-medium">38%</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#8fa7fe]"></span>Machine Learning</div>
+<span class="font-medium">24%</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#0047a9]"></span>AI &amp; Deep Learning</div>
+<span class="font-medium">20%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Predictions -->
+<div class="bg-surface-container-lowest rounded-xl p-lg card-shadow border border-outline-variant/50 lg:col-span-1">
+<div class="flex justify-between items-center mb-xl">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Predictions</h3>
+<a class="text-primary text-body-sm font-semibold hover:underline" href="dataset-management.html">View All</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-body-sm">
+<thead>
+<tr class="border-b border-outline-variant/50 text-on-surface-variant font-label-md uppercase">
+<th class="pb-3 font-semibold">Model Name</th>
+<th class="pb-3 font-semibold">Dataset</th>
+<th class="pb-3 font-semibold">Confidence</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr>
+<td class="py-3">Random Forest</td>
+<td class="py-3 text-on-surface-variant">Students.csv</td>
+<td class="py-3"><span class="bg-teal-100 text-teal-800 px-2 py-1 rounded text-xs font-medium">92.4%</span></td>
+</tr>
+<tr>
+<td class="py-3">XGBoost</td>
+<td class="py-3 text-on-surface-variant">Courses.csv</td>
+<td class="py-3"><span class="bg-teal-100 text-teal-800 px-2 py-1 rounded text-xs font-medium">89.1%</span></td>
+</tr>
+<tr>
+<td class="py-3">Logistic Reg</td>
+<td class="py-3 text-on-surface-variant">Marketing.csv</td>
+<td class="py-3"><span class="bg-orange-100 text-orange-800 px-2 py-1 rounded text-xs font-medium">78.3%</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="bg-surface-container-lowest rounded-xl p-lg card-shadow border border-outline-variant/50 lg:col-span-1">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xl">Quick Actions</h3>
+<div class="space-y-sm">
+<button class="w-full flex items-center justify-between p-3 rounded-lg border border-outline-variant/50 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1.5 rounded">upload_file</span>
+<span class="font-medium text-body-sm">Upload Dataset</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-lg border border-outline-variant/50 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1.5 rounded">model_training</span>
+<span class="font-medium text-body-sm">Train New Model</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-lg border border-outline-variant/50 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-1.5 rounded">lab_profile</span>
+<span class="font-medium text-body-sm">Make Prediction</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

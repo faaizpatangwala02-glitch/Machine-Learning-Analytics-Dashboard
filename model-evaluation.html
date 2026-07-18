@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Unified Mentor | Model Evaluation</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#ededf8",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#00164e",
+                    "primary-container": "#0b5ed7",
+                    "tertiary-container": "#b04100",
+                    "primary-fixed-dim": "#b0c6ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-high": "#e7e7f2",
+                    "primary-fixed": "#d9e2ff",
+                    "on-background": "#191b23",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb597",
+                    "secondary-fixed-dim": "#b6c4ff",
+                    "on-primary-fixed-variant": "#00419d",
+                    "on-primary-fixed": "#001945",
+                    "surface": "#faf8ff",
+                    "inverse-primary": "#b0c6ff",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#ffdccf",
+                    "surface-bright": "#faf8ff",
+                    "inverse-surface": "#2e3038",
+                    "surface-dim": "#d8d9e4",
+                    "on-surface": "#191b23",
+                    "on-tertiary-fixed-variant": "#7e2c00",
+                    "surface-container-highest": "#e1e2ec",
+                    "secondary": "#4059aa",
+                    "on-tertiary-fixed": "#360f00",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#8fa7fe",
+                    "inverse-on-surface": "#eff0fb",
+                    "outline-variant": "#c2c6d6",
+                    "background": "#faf8ff",
+                    "on-secondary-container": "#1d3989",
+                    "tertiary": "#883100",
+                    "secondary-fixed": "#dce1ff",
+                    "surface-container-low": "#f2f3fd",
+                    "outline": "#737785",
+                    "on-primary-container": "#dae2ff",
+                    "tertiary-fixed": "#ffdbcd",
+                    "primary": "#0047a9",
+                    "on-surface-variant": "#424654",
+                    "surface-tint": "#0057cc",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#264191",
+                    "surface-variant": "#e1e2ec"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "8px",
+                    "xl": "12px",
+                    "2xl": "16px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "2xl": "48px",
+                    "base": "8px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "gutter": "24px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "margin-desktop": "32px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "headline-xl": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .card-shadow { box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05); }
+        .sidebar-active { background-color: #0b5ed7 !important; color: #ffffff !important; }
+        .chart-container { height: 200px; width: 100%; position: relative; }
+        /* Custom bar style */
+        .bar { transition: width 0.3s ease; }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex">
+<!-- SideNavBar Anchor -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface dark:bg-surface-container-low border-r border-outline-variant flex flex-col py-lg space-y-base z-50">
+<div class="px-lg pb-xl flex items-center gap-md">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Unified Mentor</h1>
+<p class="text-on-surface-variant font-label-md text-label-md">Enterprise Analytics</p>
+</div>
+</div>
+<nav class="flex-1 px-base space-y-1 overflow-y-auto">
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all translate-x-1 duration-200" href="dashboard.html">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard Overview</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="dataset-management.html">
+<span class="material-symbols-outlined">database</span>
+<span class="font-body-md text-body-md">Dataset Management</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="data-cleaning.html">
+<span class="material-symbols-outlined">cleaning_services</span>
+<span class="font-body-md text-body-md">Data Cleaning</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="eda.html">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">EDA</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="feature-engineering.html">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-body-md text-body-md">Feature Engineering</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="machine-learning-models.html">
+<span class="material-symbols-outlined">model_training</span>
+<span class="font-body-md text-body-md">Machine Learning Models</span>
+</a>
+<a aria-current="page" class="bg-primary-container text-white flex items-center gap-md px-md py-3 rounded-lg font-semibold mx-2" href="model-evaluation.html">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+<span class="font-body-md text-body-md">Model Evaluation</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="prediction-dashboard.html">
+<span class="material-symbols-outlined">online_prediction</span>
+<span class="font-body-md text-body-md">Prediction Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="reports-export.html">
+<span class="material-symbols-outlined">description</span>
+<span class="font-body-md text-body-md">Reports &amp; Export</span>
+</a>
+</nav>
+<div class="px-base pt-lg mt-auto">
+<a class="flex items-center gap-md px-md py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="settings.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="flex-1 ml-[280px] min-h-screen flex flex-col">
+<!-- TopNavBar Anchor -->
+<header class="flex justify-between items-center h-16 px-margin-desktop w-full bg-surface shadow-sm sticky top-0 z-40">
+<div class="flex items-center gap-xl flex-1">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg font-body-md text-body-md focus:ring-2 focus:ring-primary" placeholder="Search analytics..." type="text"/>
+</div>
+<nav class="hidden md:flex items-center gap-lg">
+<button class="text-primary font-bold border-b-2 border-primary py-2 font-label-md text-label-md">Evaluation Overview</button>
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded font-label-md text-label-md">Comparison</button>
+</nav>
+</div>
+<div class="flex items-center gap-lg">
+<button class="relative text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined">help</span>
+</button>
+<div class="flex items-center gap-md ml-lg">
+<div class="text-right">
+<p class="font-label-md text-label-md font-bold text-on-surface">Admin User</p>
+<p class="text-[10px] text-on-surface-variant leading-none">Administrator</p>
+</div>
+<img class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" data-alt="A professional headshot of a senior data scientist with a clean, well-lit studio background, wearing corporate business casual attire. The image is crisp with soft lighting, reflecting an executive tech environment. The color palette is neutral and professional, aligning with a high-end SaaS dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLDPzZN_W5zYDBRaQCk1mpXQoAjhffmPnR5biLfydIJzuMVi_sJjxZSgnsgMrzJCkgUZQYPD8kbCksis5CN1w9yI1R7Eq5uFhdgsVnMs7DCJ1PSE_VsZiFKPcrZ9AtY-NOrvpUS9r_5CxedACEd3DUPEDjAzT6adDxkDqln4D5kCqKHkSwdJtsDTmiCb8qA2nXb39RpngmUHLIlyrSoXyXJ1A4V1JMs7karCWJmaxOflS2fazrie-t0A"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Canvas -->
+<div class="p-margin-desktop space-y-lg">
+<!-- Page Header & Global Filters -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">8. Model Evaluation</h2>
+<p class="text-on-surface-variant font-body-md">Comprehensive performance analysis for predictive models</p>
+</div>
+<div class="flex flex-wrap items-center gap-md">
+<div class="flex items-center gap-sm bg-surface card-shadow border border-outline-variant px-md py-2 rounded-lg">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Select Model:</span>
+<select class="border-none bg-transparent font-body-md text-body-md focus:ring-0 cursor-pointer">
+<option>Random Forest</option>
+<option>XGBoost</option>
+<option>Gradient Boosting</option>
+</select>
+</div>
+<div class="flex items-center gap-sm bg-surface card-shadow border border-outline-variant px-md py-2 rounded-lg">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Select Dataset:</span>
+<select class="border-none bg-transparent font-body-md text-body-md focus:ring-0 cursor-pointer">
+<option>Students_Test_Set.csv</option>
+<option>Enrollment_Validation.csv</option>
+</select>
+</div>
+<button class="flex items-center gap-sm bg-primary text-white px-lg py-2 rounded-lg font-label-md text-label-md hover:brightness-110 transition-all card-shadow">
+<span class="material-symbols-outlined text-lg">download</span>
+                        Export Evaluation Report
+                    </button>
+</div>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-lg">
+<div class="bg-white p-lg rounded-2xl card-shadow border border-black/5 flex items-center gap-lg">
+<div class="w-14 h-14 bg-primary-container/10 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">trending_down</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md">MAE</p>
+<h3 class="font-headline-lg text-headline-lg">1,245.67</h3>
+<p class="text-secondary font-label-sm text-label-sm mt-1">Lower is better</p>
+</div>
+</div>
+<div class="bg-white p-lg rounded-2xl card-shadow border border-black/5 flex items-center gap-lg">
+<div class="w-14 h-14 bg-secondary-container/10 rounded-xl flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-3xl">error</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md">RMSE</p>
+<h3 class="font-headline-lg text-headline-lg">1,873.42</h3>
+<p class="text-secondary font-label-sm text-label-sm mt-1">Lower is better</p>
+</div>
+</div>
+<div class="bg-white p-lg rounded-2xl card-shadow border border-black/5 flex items-center gap-lg">
+<div class="w-14 h-14 bg-tertiary-container/10 rounded-xl flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-3xl">equalizer</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md">R² Score</p>
+<h3 class="font-headline-lg text-headline-lg">0.9367</h3>
+<p class="text-primary font-label-sm text-label-sm mt-1">Higher is better</p>
+</div>
+</div>
+<div class="bg-white p-lg rounded-2xl card-shadow border border-black/5 flex items-center gap-lg">
+<div class="w-14 h-14 bg-primary-container rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-3xl">workspace_premium</span>
+</div>
+<div>
+<p class="text-on-surface-variant font-label-md text-label-md">Best Model</p>
+<h3 class="font-headline-lg text-headline-lg">Random Forest</h3>
+<p class="text-primary font-label-sm text-label-sm mt-1">93.67% Accuracy</p>
+</div>
+</div>
+</div>
+<!-- Bento Visualization Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Actual vs Predicted -->
+<div class="lg:col-span-4 bg-white p-lg rounded-2xl card-shadow border border-black/5 flex flex-col h-full">
+<div class="flex justify-between items-start mb-lg">
+<h4 class="font-headline-md text-headline-md text-on-surface">Actual vs Predicted</h4>
+<div class="flex gap-md">
+<span class="flex items-center gap-xs font-label-sm text-label-sm"><span class="w-2 h-2 rounded-full bg-primary"></span> Actual</span>
+<span class="flex items-center gap-xs font-label-sm text-label-sm"><span class="w-2 h-2 rounded-full bg-secondary"></span> Predicted</span>
+</div>
+</div>
+<div class="flex-1 flex items-center justify-center min-h-[300px]">
+<!-- Scatter Plot Mockup -->
+<div class="w-full h-full bg-contain bg-center bg-no-repeat" data-alt="A clean and professional scatter plot visualization showing blue data points clustered around a diagonal linear regression line. The background is white with subtle light gray grid lines. The axes are clearly labeled 'Actual Values' and 'Predicted Values'. The overall aesthetic is minimalist, modern, and data-centric, fitting an enterprise machine learning platform." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCjFUUZpAn65iMBzbyOAFIBDa9gFvWbjLpbaSWrCyHtoEQZ3B_l8J_9d16ttgRJ-tTDzEyxn-E9ywoVz0ytk3XviIZmOWmUBKZnVquTgwUr1aaNZ0jCr90hCWORodDjrrBl8BHD_c84KgdBqEi6i2SQkTAUFvhfkZcuvmqhH_hMVMvsv9nBXNl3c3ax1rZSTc1UJ-NQCzF4t2n6O8njpc2RQ2YeJA04RySUfLk1USPStyYu8-VQLKJYKQ')"></div>
+</div>
+</div>
+<!-- Residuals & Distribution -->
+<div class="lg:col-span-5 grid grid-rows-2 gap-lg h-full">
+<!-- Residual Plot -->
+<div class="bg-white p-lg rounded-2xl card-shadow border border-black/5 flex flex-col h-full">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-lg">Residual Plot</h4>
+<div class="flex-1 min-h-[160px] flex items-center justify-center">
+<div class="w-full h-full bg-contain bg-center bg-no-repeat" data-alt="A technical residual plot visualization for statistical analysis. It features a horizontal zero-line with scattered blue data points above and below it, representing prediction errors. The layout is clean and minimalist with faint grid lines. The visual style follows a professional BI tool aesthetic with a soft white background and sharp blue data markings." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuATXNWwFMY5v43opOuQHqgZOm-iE-iJMMAa3NQMilffXyBC3zewMYzbEVfqUGWDsW_OzAM9cwwkXIxKWdc33PQHUQXKq2ETU5BEx5LaLIzU3m1am7Jk1-nssMTHDobZQA1bj4Iz7kbDHjg-_lRgEoKr2p0nO5CIdzbXjAK5F2pA4n-_o4n_O5n5uLzWZ8jIjosCusUBH9FUiWe0SzNf_8ap2AKClZov7XsIp3BnD7f4tzIxci0Q86Iogw')"></div>
+</div>
+</div>
+<!-- Error Distribution -->
+<div class="bg-white p-lg rounded-2xl card-shadow border border-black/5 flex flex-col h-full">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-lg">Error Distribution</h4>
+<div class="flex-1 min-h-[160px] flex items-center justify-center">
+<div class="w-full h-full bg-contain bg-center bg-no-repeat" data-alt="A clean, vertical histogram chart showing error distribution for a machine learning model. The bars are a soft primary blue, centered around a mean of zero, forming a classic bell curve shape. The background is white with light gray axes and tick marks. The overall design is precise and informative, maintaining the corporate analytics style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBd4RLVFEGwS7DXMYFYjifPJKgjK-UrOi95HmYwlUi1ig2Y_VDFf3DL_6qa5pNcKm1KZw8YBgi4sRUMGSczKrDRcG_19-JkP5KG_AS8jh0xRAAvyIEmaUm9HcJxbZaIo7ic15P-lAxjPhi6lhCe2MolTgmaT87HlDj-A3B3-HHAHRYxRuoZfJ-GcyfsDhAbjlnGPFV1mjsLfoZPQWeraUX2i0HlHZt1tS_vFXxZctG-7RqfGXFLjVhnUw')"></div>
+</div>
+</div>
+</div>
+<!-- Feature Importance -->
+<div class="lg:col-span-3 bg-white p-lg rounded-2xl card-shadow border border-black/5 flex flex-col h-full">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-lg">Feature Importance (Top 10)</h4>
+<div class="space-y-md">
+<div class="space-y-xs">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Course Price</span>
+<span>0.28</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Teacher Experience</span>
+<span>0.21</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 65%"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Course Rating</span>
+<span>0.18</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 55%"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Course Duration</span>
+<span>0.12</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 40%"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Course Level</span>
+<span>0.09</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 30%"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Student Capacity</span>
+<span>0.06</span>
+</div>
+<div class="h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 20%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Comparison Table & AI Insights -->
+<div class="grid grid-cols-1 xl:grid-cols-4 gap-lg">
+<!-- Detailed Table -->
+<div class="xl:col-span-3 bg-white rounded-2xl card-shadow border border-black/5 overflow-hidden">
+<div class="p-lg border-b border-outline-variant flex justify-between items-center">
+<h4 class="font-headline-md text-headline-md text-on-surface">Model Comparison</h4>
+<button class="text-primary font-label-md text-label-md flex items-center gap-xs hover:underline">
+                            View Detailed Metrics <span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-md text-body-md">
+<thead class="bg-surface-container-low text-on-surface-variant">
+<tr>
+<th class="px-lg py-md border-b border-outline-variant font-label-md">Model</th>
+<th class="px-lg py-md border-b border-outline-variant font-label-md">R² Score</th>
+<th class="px-lg py-md border-b border-outline-variant font-label-md">MAE</th>
+<th class="px-lg py-md border-b border-outline-variant font-label-md">RMSE</th>
+<th class="px-lg py-md border-b border-outline-variant font-label-md">Training Time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-primary-container/5 hover:bg-surface-container-high transition-colors">
+<td class="px-lg py-md border-b border-outline-variant font-bold text-primary flex items-center gap-xs">
+                                        Random Forest <span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</td>
+<td class="px-lg py-md border-b border-outline-variant font-semibold">0.9367</td>
+<td class="px-lg py-md border-b border-outline-variant">1,245.67</td>
+<td class="px-lg py-md border-b border-outline-variant">1,873.42</td>
+<td class="px-lg py-md border-b border-outline-variant">00:02:45</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-lg py-md border-b border-outline-variant font-medium">Gradient Boosting</td>
+<td class="px-lg py-md border-b border-outline-variant">0.9241</td>
+<td class="px-lg py-md border-b border-outline-variant">1,342.11</td>
+<td class="px-lg py-md border-b border-outline-variant">1,982.31</td>
+<td class="px-lg py-md border-b border-outline-variant">00:03:12</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-lg py-md border-b border-outline-variant font-medium">XGBoost</td>
+<td class="px-lg py-md border-b border-outline-variant">0.9183</td>
+<td class="px-lg py-md border-b border-outline-variant">1,412.09</td>
+<td class="px-lg py-md border-b border-outline-variant">2,105.55</td>
+<td class="px-lg py-md border-b border-outline-variant">00:02:58</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-lg py-md border-b border-outline-variant font-medium">Decision Tree</td>
+<td class="px-lg py-md border-b border-outline-variant">0.8724</td>
+<td class="px-lg py-md border-b border-outline-variant">1,812.34</td>
+<td class="px-lg py-md border-b border-outline-variant">2,765.18</td>
+<td class="px-lg py-md border-b border-outline-variant">00:00:45</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- AI Insights Panel -->
+<div class="bg-white p-lg rounded-2xl card-shadow border border-black/5 flex flex-col h-full">
+<div class="flex items-center gap-sm mb-lg">
+<div class="w-8 h-8 bg-tertiary-container/20 text-tertiary rounded flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h4 class="font-headline-md text-headline-md text-on-surface">AI Insights</h4>
+</div>
+<div class="space-y-lg flex-1">
+<div class="p-md bg-surface-container-low rounded-xl border-l-4 border-primary">
+<p class="font-label-md text-label-md text-primary mb-xs">Recommendation</p>
+<p class="text-on-surface font-body-sm">Random Forest is the best performing model with the highest R² Score of 0.9367 and lowest error metrics. We recommend deploying this model for maximum predictive accuracy.</p>
+</div>
+<div class="p-md bg-surface-container-low rounded-xl border-l-4 border-secondary">
+<p class="font-label-md text-label-md text-secondary mb-xs">Observation</p>
+<p class="text-on-surface font-body-sm">Course Price and Teacher Experience are the most influential factors, contributing to over 45% of the model's decision-making weight.</p>
+</div>
+</div>
+<div class="mt-xl space-y-md">
+<button class="w-full py-2.5 bg-primary text-white rounded-lg font-label-md text-label-md hover:brightness-110 transition-all card-shadow">
+                            Export Results
+                        </button>
+<button class="w-full py-2.5 bg-white border border-outline-variant text-on-surface rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-all">
+                            Save Results
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for rows
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.classList.add('scale-[1.002]', 'duration-100');
+            });
+            row.addEventListener('mouseleave', () => {
+                row.classList.remove('scale-[1.002]');
+            });
+        });
+    </script>
+</body></html>

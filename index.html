@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Unified Mentor - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffdbcd",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#b6c4ff",
+                        "background": "#faf8ff",
+                        "outline-variant": "#c2c6d6",
+                        "surface-dim": "#d8d9e4",
+                        "secondary": "#4059aa",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#b04100",
+                        "on-tertiary-container": "#ffdccf",
+                        "primary-fixed-dim": "#b0c6ff",
+                        "on-surface-variant": "#424654",
+                        "on-primary-container": "#dae2ff",
+                        "on-tertiary-fixed-variant": "#7e2c00",
+                        "on-primary-fixed-variant": "#00419d",
+                        "surface-variant": "#e1e2ec",
+                        "primary-fixed": "#d9e2ff",
+                        "primary": "#0047a9",
+                        "on-error-container": "#93000a",
+                        "surface": "#faf8ff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#191b23",
+                        "surface-bright": "#faf8ff",
+                        "secondary-container": "#8fa7fe",
+                        "inverse-surface": "#2e3038",
+                        "on-secondary-container": "#1d3989",
+                        "on-secondary-fixed-variant": "#264191",
+                        "inverse-on-surface": "#eff0fb",
+                        "on-error": "#ffffff",
+                        "surface-container": "#ededf8",
+                        "on-surface": "#191b23",
+                        "primary-container": "#0b5ed7",
+                        "secondary-fixed": "#dce1ff",
+                        "on-secondary-fixed": "#00164e",
+                        "surface-container-high": "#e7e7f2",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#ffb597",
+                        "on-primary-fixed": "#001945",
+                        "tertiary": "#883100",
+                        "surface-container-highest": "#e1e2ec",
+                        "on-tertiary-fixed": "#360f00",
+                        "surface-container-low": "#f2f3fd",
+                        "inverse-primary": "#b0c6ff",
+                        "surface-tint": "#0057cc",
+                        "outline": "#737785",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "2xl": "48px",
+                        "sm": "8px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-xl": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md h-screen w-screen overflow-hidden flex">
+<!-- Left Side: Login Form -->
+<div class="w-full md:w-[480px] lg:w-[560px] h-full flex flex-col justify-center px-margin-mobile md:px-margin-desktop xl:px-2xl bg-surface-container-lowest z-10 shadow-[4px_0_24px_rgba(0,0,0,0.02)] shrink-0">
+<!-- Brand Logo -->
+<div class="mb-xl flex items-center gap-base">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary font-headline-lg font-bold">
+                U
+            </div>
+<span class="font-headline-md font-bold text-primary">Unified Mentor</span>
+</div>
+<!-- Welcome Text -->
+<div class="mb-lg">
+<h1 class="font-headline-xl text-on-surface mb-sm flex items-center gap-2">
+                Welcome Back! <span class="text-2xl">👋</span>
+</h1>
+<p class="font-body-md text-on-surface-variant">Sign in to your account to continue</p>
+</div>
+<!-- Form -->
+<form action="dashboard.html" class="flex flex-col gap-md" method="get">
+<!-- Email Field -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-on-surface-variant" for="email">Email address</label>
+<input class="w-full h-12 px-md border border-outline-variant rounded-lg bg-surface-container-lowest text-on-surface font-body-md focus:border-primary focus:ring-2 focus:ring-primary-fixed-dim outline-none transition-all placeholder:text-outline-variant/70" id="email" name="email" placeholder="Enter your email" type="email"/>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-on-surface-variant" for="password">Password</label>
+<div class="relative">
+<input class="w-full h-12 pl-md pr-[48px] border border-outline-variant rounded-lg bg-surface-container-lowest text-on-surface font-body-md focus:border-primary focus:ring-2 focus:ring-primary-fixed-dim outline-none transition-all placeholder:text-outline-variant/70" id="password" name="password" placeholder="Enter your password" type="password"/>
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-outline-variant hover:text-on-surface-variant transition-colors" type="button">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Options -->
+<div class="flex items-center justify-between mt-sm">
+<label class="flex items-center gap-sm cursor-pointer group">
+<input class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary-fixed-dim bg-surface-container-lowest cursor-pointer" type="checkbox"/>
+<span class="font-body-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Remember me</span>
+</label>
+<a class="font-body-sm text-primary hover:text-primary-fixed-variant transition-colors font-medium" href="javascript:void(0)" title="Demo UI only">Forgot password?</a>
+</div>
+<!-- Sign In Button -->
+<button class="w-full h-12 mt-md bg-primary hover:bg-[#003B8E] active:bg-[#002F71] text-on-primary font-label-md rounded-lg transition-all shadow-[0_4px_12px_rgba(11,94,215,0.2)]" type="submit">
+                Sign In
+            </button>
+</form>
+<!-- Divider -->
+<div class="flex items-center gap-md my-lg">
+<div class="h-px bg-outline-variant flex-1"></div>
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">or continue with</span>
+<div class="h-px bg-outline-variant flex-1"></div>
+</div>
+<!-- Google Sign In -->
+<button class="w-full h-12 border border-outline-variant hover:bg-surface-container-low active:bg-surface-container text-on-surface font-label-md rounded-lg transition-all flex items-center justify-center gap-sm bg-surface-container-lowest" type="button">
+<!-- Simple placeholder for Google logo to keep standard clean -->
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+            Sign in with Google
+        </button>
+<!-- Sign Up Link -->
+<p class="mt-xl text-center font-body-sm text-on-surface-variant">
+            Don't have an account? <a class="text-primary hover:text-primary-fixed-variant font-medium transition-colors" href="javascript:void(0)" title="Demo UI only">Sign up</a>
+</p>
+</div>
+<!-- Right Side: Illustration Canvas -->
+<div class="hidden md:flex flex-1 bg-surface-container-low relative overflow-hidden items-center justify-center">
+<!-- Abstract Background Pattern -->
+<div class="absolute inset-0 opacity-50" style="background-image: radial-gradient(#c2c6d6 1px, transparent 1px); background-size: 24px 24px;"></div>
+<!-- Large Decorative Circles -->
+<div class="absolute top-1/4 right-1/4 w-96 h-96 bg-primary-fixed-dim/20 rounded-full blur-3xl"></div>
+<div class="absolute bottom-1/4 left-1/4 w-80 h-80 bg-secondary-fixed-dim/20 rounded-full blur-3xl"></div>
+<!-- Main Illustration Container -->
+<div class="relative z-10 w-[600px] h-[500px] flex items-center justify-center">
+<img class="w-full h-full object-contain drop-shadow-2xl opacity-90 transition-transform hover:scale-105 duration-700 ease-out" data-alt="A clean, modern, high-tech isometric vector illustration of a massive desktop monitor displaying analytical charts and graphs (bar charts, line graphs, pie charts) in a sophisticated UI style. Floating around the monitor are semi-transparent glassmorphism data cards, connecting nodes, and a stylized friendly AI robot assistant hovering nearby. The color palette is composed of soft whites, light cool grays, deep primary blues, and vibrant teal accents. The lighting is bright, soft, and cinematic, creating a premium enterprise software feel against a light gray background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsL26kvHSnm9Gc9Q9MVonDrXEVFAgEjM7sE-vR5QK2neRo0kXhvVBA__3k6y7HmTsoYZcpZxq7ffoiyXgD4I8Hgjzdp_lnfTibROrxvDGD0Rz0crKhf7Jq_MbGK0Dah_FdaTpJKxrYH9spVkx77MMvERKkAiT5fSpyPaH4Zklq_9AJeRqJK8tSk-aeaw1gBjKCefSyxiffXAwyuDRffeQgLarrgx5vpJf1S5Ovw4o6sQ3eDHXFvBJeBg"/>
+</div>
+</div>
+<script>
+        document.addEventListener('DOMContentLoaded', function () {
+          const password = document.getElementById('password');
+          const toggle = password?.parentElement?.querySelector('button[type="button"]');
+          if (password && toggle) {
+            toggle.addEventListener('click', function () {
+              const show = password.type === 'password';
+              password.type = show ? 'text' : 'password';
+              const icon = toggle.querySelector('.material-symbols-outlined');
+              if (icon) icon.textContent = show ? 'visibility_off' : 'visibility';
+            });
+          }
+        });
+        </script></body></html>
